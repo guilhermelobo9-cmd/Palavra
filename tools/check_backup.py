@@ -14,6 +14,6 @@ with tempfile.TemporaryDirectory() as temp:
  (t/'Prefs.kt').write_text('package br.com.palavra.data.preferences\nimport java.util.Locale\ndata class Preferencias'+pref)
  (t/'Test.kt').write_text('package org.junit\nannotation class Test\n')
  (t/'Main.kt').write_text('''import br.com.palavra.BackupValidationTest
-fun main(){val t=BackupValidationTest();t.completeDocument();t.invalidReference();t.duplicateIdAndCycle();t.invalidReview();t.invalidCardState();t.invalidSessionCounts();t.invalidPreferences();t.invalidFavorite();t.openSessionValid();println("PASS: 9 backup validation test methods")}
+fun main(){val t=BackupValidationTest();t.completeDocument();t.invalidReference();t.duplicateIdAndCycle();t.invalidReview();t.invalidCardState();t.invalidSessionCounts();t.invalidPreferences();t.invalidFavorite();t.openSessionValid();t.nativePortugueseDeckIsValid();println("PASS: 10 backup validation test methods")}
 ''')
- jar=t/'backup.jar';subprocess.run(['kotlinc',str(b/'data/backup/BackupDocument.kt'),str(root/'app/src/test/kotlin/br/com/palavra/BackupValidationTest.kt'),*map(str,t.glob('*.kt')),'-include-runtime','-d',str(jar)],check=True);subprocess.run(['java','-jar',str(jar)],check=True)
+ jar=t/'backup.jar';subprocess.run(['kotlinc',str(b/'data/backup/BackupDocument.kt'),str(b/'domain/schedule/DeckSelection.kt'),str(root/'app/src/test/kotlin/br/com/palavra/BackupValidationTest.kt'),*map(str,t.glob('*.kt')),'-include-runtime','-d',str(jar)],check=True);subprocess.run(['java','-jar',str(jar)],check=True)

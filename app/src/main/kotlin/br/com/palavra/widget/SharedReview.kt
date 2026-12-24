@@ -36,8 +36,10 @@ internal class SharedReview(context: Context,
     suspend fun snapshot(now: ZonedDateTime = clock()): WidgetSnapshot {
         val p = readPreferences()
         if (p.exposureMode && !br.com.palavra.data.backup.LocalBackup.pending(app)) {
-            val word = ExposureWords.current(db, p, now)
-            return WidgetSnapshot(p.tema, message = "Escolha um baralho no Palavra.", configure = true,
+            val favorites = prefs.favorites.first()
+            val word = ExposureWords.current(db, p, now, prefs, favorites)
+            val message = if (word != null) "" else if (p.activeDeckIds().isEmpty()) "Escolha um baralho no Palavra." else "Nenhuma palavra pendente neste conjunto."
+            return WidgetSnapshot(p.tema, message = message, configure = word == null,
                 palette = p.widgetPalette, mascot = p.widgetMascot, exposure = word)
         }
         return snapshot(now, p).copy(palette = p.widgetPalette, mascot = p.widgetMascot, question = p.widgetQuestion)
@@ -114,5 +116,23 @@ internal class SharedReview(context: Context,
         }
         if (accepted) cancelNotification(sessionId) // no second notification in this cycle
         accepted
+    }
+
+    suspend fun actExposure(wordId: Long, command: ExposureCommand): Boolean = ReviewGate.mutex.withLock {
+        val now = clock()
+        val p = readPreferences()
+        if (!p.exposureMode) return@withLock false
+        val current = ExposureWords.current(db, p, now, prefs, prefs.favorites.first()) ?: return@withLock false
+        if (!ExposureCommandPolicy.matches(wordId, current.word.id)) return@withLock false
+        when (command) {
+            ExposureCommand.NEXT -> prefs.advanceExposure(current.slot.id)
+            ExposureCommand.KNOWN -> {
+                repo.markMastered(current.word.id, now.toInstant().toEpochMilli())
+                prefs.advanceExposure(current.slot.id)
+            }
+            ExposureCommand.FAVORITE -> prefs.toggleFavorite(current.word.id)
+            ExposureCommand.SPEAK -> WidgetSpeech.speak(app, current.word.termo, current.targetLanguage)
+        }
+        true
     }
 }

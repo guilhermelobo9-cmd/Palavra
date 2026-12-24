@@ -21,7 +21,8 @@ fun parseMinutes(value: String): Int? {
 }
 
 data class Draft(val source: String = "pt-BR", val target: String = "en-US", val deckId: Long? = null,
-    val start: String = "08:00", val end: String = "22:00", val frequency: String = "120", val limit: String = "12", val theme: String = "SISTEMA") {
+    val start: String = "08:00", val end: String = "22:00", val frequency: String = "120", val limit: String = "12", val theme: String = "SISTEMA",
+    val deckIds: List<Long> = emptyList()) {
     fun routineError(): String? {
         val from = parseMinutes(start) ?: return "Informe o início no formato HH:MM (00:00 a 23:59)."
         val to = parseMinutes(end) ?: return "Informe o fim no formato HH:MM (00:00 a 23:59)."
@@ -31,13 +32,14 @@ data class Draft(val source: String = "pt-BR", val target: String = "en-US", val
         return null
     }
     fun applyTo(previous: Preferencias): Preferencias {
-        require(source != target && deckId != null && routineError() == null)
-        return previous.copy(idiomaOrigem = source, idiomaDestino = target, deckId = deckId,
+        require(deckId != null && routineError() == null)
+        val ids = br.com.palavra.domain.schedule.DeckSelection.active(deckId, deckIds)
+        return previous.copy(idiomaOrigem = source, idiomaDestino = target, deckId = deckId, deckIds = ids,
             inicioMinutos = checkNotNull(parseMinutes(start)), fimMinutos = checkNotNull(parseMinutes(end)),
             frequenciaMinutos = frequency.toInt(), limiteDiario = limit.toInt(), tema = theme).also { it.validate() }
     }
     companion object {
         fun from(p: Preferencias) = Draft(p.idiomaOrigem, p.idiomaDestino, p.deckId, formatMinutes(p.inicioMinutos),
-            formatMinutes(p.fimMinutos), p.frequenciaMinutos.toString(), p.limiteDiario.toString(), p.tema)
+            formatMinutes(p.fimMinutos), p.frequenciaMinutos.toString(), p.limiteDiario.toString(), p.tema, p.activeDeckIds())
     }
 }

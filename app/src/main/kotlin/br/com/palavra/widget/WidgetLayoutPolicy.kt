@@ -12,6 +12,8 @@ internal object WidgetLayoutPolicy {
         else -> 42
     }
     fun largeArt(width: Float, height: Float): Boolean = width >= 245f && height >= 230f
+    fun exposureActionHeight(compact: Boolean): Int = if (compact) 36 else 42
+    fun exposureShowExample(height: Float, compact: Boolean): Boolean = !compact && height >= 250f
     fun contextLines(height: Float, revealed: Boolean): Int = when {
         height < 250f || (revealed && height < 340f) -> 1
         height >= 350f -> 3

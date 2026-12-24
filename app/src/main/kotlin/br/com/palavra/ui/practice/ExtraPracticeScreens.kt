@@ -27,7 +27,7 @@ import kotlinx.coroutines.sync.withLock
 
 /** User-created entries are private and remain eligible for the regular SRS once selected. */
 internal suspend fun addPersonalWord(db: PalavraDatabase, source: String, target: String, term: String, translation: String, example: String): Long = db.withTransaction {
-    require(source != target && term.trim().length in 1..200 && translation.trim().length in 1..1000 && example.length <= 2000)
+    require(br.com.palavra.domain.language.LanguagePair.valid(source) && br.com.palavra.domain.language.LanguagePair.valid(target) && term.trim().length in 1..200 && translation.trim().length in 1..1000 && example.length <= 2000)
     val name = "Minhas palavras"
     val matching = db.decks().listFree().filter { it.isImportado && it.nome == name && it.idiomaOrigem == source && it.idiomaDestino == target }
     require(matching.size <= 1) { "Há mais de um baralho Minhas palavras neste par." }
@@ -52,7 +52,7 @@ internal suspend fun addPersonalWord(db: PalavraDatabase, source: String, target
         Text("Minhas palavras", style = MaterialTheme.typography.headlineSmall)
         Text("${languageName(source)} → ${languageName(target)}. As palavras ficam apenas neste aparelho.")
         OutlinedTextField(term, { term = it }, label = { Text("Termo no idioma estudado") }, enabled = !busy, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(translation, { translation = it }, label = { Text("Tradução no seu idioma") }, enabled = !busy, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(translation, { translation = it }, label = { Text(br.com.palavra.domain.language.LanguagePair.meaningFieldLabel(source, target)) }, enabled = !busy, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(example, { example = it }, label = { Text("Exemplo sem tradução (opcional)") }, enabled = !busy, modifier = Modifier.fillMaxWidth())
         Button(enabled = !busy && term.isNotBlank() && translation.isNotBlank(), modifier = Modifier.fillMaxWidth(), onClick = {
             busy = true; message = ""

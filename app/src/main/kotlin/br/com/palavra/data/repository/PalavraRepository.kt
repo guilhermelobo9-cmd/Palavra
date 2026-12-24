@@ -19,7 +19,7 @@ fun interface ReviewTransition {
 class PalavraRepository(private val db: PalavraDatabase) {
     suspend fun createDeck(deck: Deck, words: List<NewWord>, now: Long): Long = db.withTransaction {
         require(deck.id == 0L && deck.nome.isNotBlank() && deck.idiomaOrigem.isNotBlank() && deck.idiomaDestino.isNotBlank())
-        require(deck.idiomaOrigem != deck.idiomaDestino && words.isNotEmpty())
+        require(words.isNotEmpty())
         require(words.all { it.termo.isNotBlank() && it.traducao.isNotBlank() })
         val id = db.decks().insert(deck)
         val ids = db.words().insertAll(words.map { w -> Word(deckId = id, termo = w.termo.trim(),
@@ -97,6 +97,16 @@ class PalavraRepository(private val db: PalavraDatabase) {
     }
 
     /** Adiar encerra o lote; nenhuma palavra é penalizada. */
+    /** Marks a word mastered so daily exposure stops repeating it. Does not open a review cycle. */
+    suspend fun markMastered(wordId: Long, now: Long): Boolean = db.withTransaction {
+        require(wordId > 0 && now >= 0)
+        val current = db.reviews().get(wordId) ?: return@withTransaction false
+        if (current.intervaloDias >= 120) return@withTransaction true
+        val updated = current.copy(intervaloDias = 120, proximaRevisao = now + 120L * 86_400_000L,
+            ultimaAvaliacao = Avaliacao.ACERTEI, contadorAcertos = current.contadorAcertos + 1, isDificil = false)
+        db.reviews().update(updated) == 1
+    }
+
     suspend fun postpone(sessionId: Long, now: Long): Boolean = db.withTransaction {
         val session = db.sessions().get(sessionId) ?: return@withTransaction false
         if (session.encerradaEm != null || now < session.iniciadaEm) return@withTransaction false

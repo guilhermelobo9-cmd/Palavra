@@ -47,6 +47,7 @@ class ReviewActivity : ComponentActivity() {
     private var theme by mutableStateOf("SISTEMA")
     private var audioMessage by mutableStateOf<String?>(null)
     private var speechLanguage = "en-US"
+    private var sourceLanguage = "pt-BR"
     private var mascotDeck by mutableStateOf("")
     private val speech = lazy { br.com.palavra.ui.audio.OfflineSpeech(this) { audioMessage = it } }
     override fun onStop() { if (speech.isInitialized()) speech.value.stop(); super.onStop() }
@@ -67,6 +68,7 @@ class ReviewActivity : ComponentActivity() {
             val settings = prefs.values.first()
             theme = settings.tema
             speechLanguage = settings.idiomaDestino
+            sourceLanguage = settings.idiomaOrigem
             val snapshot = shared.snapshot()
             if (savedInstanceState == null && snapshot.card?.stimulus?.cardId != requestedCard) { finish(); return@runAction }
             if (!applySnapshot(snapshot)) return@runAction
@@ -147,6 +149,7 @@ class ReviewActivity : ComponentActivity() {
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Revelar") }
                         } else {
                             HorizontalDivider()
+                            Text(br.com.palavra.domain.language.LanguagePair.meaningLabel(sourceLanguage, speechLanguage), style = MaterialTheme.typography.labelMedium)
                             Text(revealed.traducao, style = MaterialTheme.typography.headlineSmall,
                                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                             Text("Como você se saiu?")

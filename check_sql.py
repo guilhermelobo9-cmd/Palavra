@@ -99,3 +99,10 @@ assert {x[0] for x in con.execute(practice,dict(deckId=1,difficult=1))} == {3,4,
 assert {x[0] for x in con.execute(practice,dict(deckId=2,difficult=1))} == {6}
 assert not con.execute(practice,dict(deckId=999,difficult=0)).fetchall()
 print('0.10.0: 4 practice SQL assertions passed.')
+
+# 0.15.0: exposure candidates skip mastered words and keep deck isolation.
+exposure=query('intervaloDias < 120')
+con.execute('UPDATE ReviewState SET intervaloDias=120 WHERE wordId=1')
+assert {row[0] for row in con.execute(exposure, {'deckIds':1})} == {2,3,4,5}
+assert {row[0] for row in con.execute(exposure, {'deckIds':2})} == {6}
+print('0.15.0: exposure candidates exclude mastered words.')

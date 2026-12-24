@@ -7,7 +7,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (tmp/'Main.kt').write_text('''import br.com.palavra.WidgetLayoutPolicyTest
 fun main() {
     val methods = WidgetLayoutPolicyTest::class.java.declaredMethods.filter { it.isAnnotationPresent(org.junit.Test::class.java) }.sortedBy { it.name }
-    check(methods.size == 5)
+    check(methods.size == 6)
     for (method in methods) { method.invoke(WidgetLayoutPolicyTest()); println("PASS: " + method.name) }
 }
 ''')

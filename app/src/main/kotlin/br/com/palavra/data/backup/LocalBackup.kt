@@ -74,7 +74,7 @@ internal object LocalBackup {
             .put("preferences", JSONObject().put("idiomaOrigem",p.idiomaOrigem).put("idiomaDestino",p.idiomaDestino)
                 .put("deckId",p.deckId ?: JSONObject.NULL).put("inicioMinutos",p.inicioMinutos).put("fimMinutos",p.fimMinutos)
                 .put("frequenciaMinutos",p.frequenciaMinutos).put("limiteDiario",p.limiteDiario).put("audioAutomatico",p.audioAutomatico)
-                .put("tema",p.tema).put("widgetPalette",p.widgetPalette).put("widgetMascot",p.widgetMascot).put("notificationsPaused",p.notificationsPaused).put("widgetQuestion",p.widgetQuestion).put("exposureMode",p.exposureMode))
+                .put("tema",p.tema).put("widgetPalette",p.widgetPalette).put("widgetMascot",p.widgetMascot).put("notificationsPaused",p.notificationsPaused).put("widgetQuestion",p.widgetQuestion).put("exposureMode",p.exposureMode).put("deckIds", JSONArray(p.activeDeckIds())))
             .put("favorites",JSONArray(favorites.sorted())).toString().toByteArray(Charsets.UTF_8)
         require(bytes.size<=BackupCodec.MAX_BYTES){"Dados excedem o limite de 32 MiB do backup."}
         return bytes
@@ -102,8 +102,9 @@ internal object LocalBackup {
             } else {
                 val f=FreeStudyCatalog.all.firstOrNull{it.name==d.nome && d.idiomaOrigem==FreeStudyCatalog.SOURCE && d.idiomaDestino==FreeStudyCatalog.TARGET}
                 val w=WorldCatalog.all.firstOrNull{it.name==d.nome && d.idiomaOrigem==WorldCatalog.SOURCE && d.idiomaDestino==it.target}
-                val asset=f?.asset?:w?.asset?:error("Baralho embarcado desconhecido.")
-                BundledDeckParser.parse(context.assets.open(asset).bufferedReader(Charsets.UTF_8).use{it.readText()},f?.count?:checkNotNull(w).count)
+                val n=PortugueseCatalog.all.firstOrNull{it.name==d.nome && d.idiomaOrigem==PortugueseCatalog.SOURCE && d.idiomaDestino==PortugueseCatalog.TARGET}
+                val asset=f?.asset?:w?.asset?:n?.asset?:error("Baralho embarcado desconhecido.")
+                BundledDeckParser.parse(context.assets.open(asset).bufferedReader(Charsets.UTF_8).use{it.readText()},f?.count?:w?.count?:checkNotNull(n).count)
             }
             val actual=groups[d.id].orEmpty().map{NewWord(it.termo,it.traducao,it.exemplo,it.classeGramatical,it.tags)}
             require(actual.size==expected.size && actual.toSet()==expected.toSet()){ "Conteúdo de um baralho embarcado não corresponde ao original." }

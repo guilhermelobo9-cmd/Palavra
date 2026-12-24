@@ -34,6 +34,7 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
                 seeder.ensureInstalled()
                 seeder.ensureAdditionalInstalled()
                 seeder.ensureWorldInstalled()
+                seeder.ensurePortugueseInstalled()
                 val decks = premium.availableDecks().map { it.toOption(db.words().count(it.id)) }
                 val p = prefs.values.first()
                 val draft = Draft.from(p)
@@ -64,16 +65,34 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
                 val decks = premium.availableDecks().map { it.toOption(db.words().count(it.id)) }
                 val deck = decks.first { it.id == id && it.count > 0 }
                 mutable.value = previous.copy(step = Step.ROUTINE, decks = decks,
-                    draft = previous.draft.copy(source = deck.source, target = deck.target, deckId = deck.id), error = null)
+                    draft = previous.draft.copy(source = deck.source, target = deck.target, deckId = deck.id, deckIds = listOf(deck.id)), error = null)
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { mutable.value = previous.copy(step = Step.ERROR, error = "Baralho salvo. Recarregue para selecioná-lo.") }
         }
     }
-    fun source(tag: String) = edit { it.copy(source = tag, deckId = null) }
-    fun target(tag: String) = edit { it.copy(target = tag, deckId = null) }
+    fun source(tag: String) = edit { it.copy(source = tag, deckId = null, deckIds = emptyList()) }
+    fun target(tag: String) = edit { it.copy(target = tag, deckId = null, deckIds = emptyList()) }
     fun chooseDeck(id: Long) {
         val s = mutable.value
-        if (matchingDecks(s.decks, s.draft.source, s.draft.target).any { it.id == id }) edit { it.copy(deckId = id) }
+        if (matchingDecks(s.decks, s.draft.source, s.draft.target).any { it.id == id }) edit { it.copy(deckId = id, deckIds = listOf(id)) }
+    }
+    fun toggleWidgetDeck(id: Long) {
+        val s = mutable.value
+        if (s.saving || s.decks.none { it.id == id && it.count > 0 }) return
+        val current = br.com.palavra.domain.schedule.DeckSelection.active(s.draft.deckId, s.draft.deckIds)
+        val next = br.com.palavra.domain.schedule.DeckSelection.toggle(current.ifEmpty { listOfNotNull(s.draft.deckId) }, id)
+        if (next.isEmpty()) { mutable.value = s.copy(error = "Mantenha ao menos um baralho no widget."); return }
+        if (s.step == Step.READY) {
+            viewModelScope.launch {
+                try {
+                    prefs.update { it.copy(deckIds = next) }
+                    val draft = Draft.from(prefs.values.first())
+                    mutable.value = mutable.value.copy(draft = draft, savedDraft = draft, error = null)
+                    br.com.palavra.widget.WidgetRefresh.all(getApplication())
+                } catch (e: CancellationException) { throw e }
+                catch (_: Exception) { mutable.value = mutable.value.copy(error = "Não foi possível atualizar os baralhos do widget.") }
+            }
+        } else edit { it.copy(deckIds = next) }
     }
     fun edit(transform: (Draft) -> Draft) { val s = mutable.value; if (!s.saving) mutable.value = s.copy(draft = transform(s.draft), error = null) }
     fun next() {
@@ -81,7 +100,6 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
         if (s.saving) return
         when (s.step) {
             Step.LANGUAGES -> {
-                if (s.draft.source == s.draft.target) { mutable.value = s.copy(error = "Escolha dois idiomas diferentes."); return }
                 val options = matchingDecks(s.decks, s.draft.source, s.draft.target)
                 if (options.isEmpty()) { mutable.value = s.copy(error = "Ainda não há um baralho disponível para esse par. Escolha outro par, importe um CSV ou consulte o catálogo."); return }
                 val selected = options.firstOrNull { it.id == s.draft.deckId } ?: options.singleOrNull()
@@ -120,7 +138,7 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
                 }
                 br.com.palavra.worker.ReviewDelivery.deliver(app)
                 br.com.palavra.widget.WidgetRefresh.all(app)
-                mutable.value = s.copy(step = Step.READY, savedDraft = s.draft, saving = false, error = null)
+                mutable.value = s.copy(step = Step.READY, savedDraft = Draft.from(prefs.values.first()), saving = false, error = null)
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) { mutable.value = s.copy(saving = false, error = "Não foi possível salvar. Revise a seleção e tente novamente.") }
         }

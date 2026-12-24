@@ -53,7 +53,7 @@ private val dark = darkColorScheme(primary = Color(0xFFD2D9AC), onPrimary = Colo
     MaterialTheme(colorScheme = palette, content = content)
 }
 
-@Composable fun OnboardingScreen(state: OnboardingState, model: OnboardingViewModel, keyguardConnected: Boolean = false, onImport: () -> Unit = {}, onStatistics: () -> Unit = {}, onCatalog: () -> Unit = {}, onPractice: () -> Unit = {}, onLibrary: () -> Unit = {}, onPersonalWord: () -> Unit = {}, onStories: () -> Unit = {}, onWorld: () -> Unit = {}) {
+@Composable fun OnboardingScreen(state: OnboardingState, model: OnboardingViewModel, keyguardConnected: Boolean = false, onImport: () -> Unit = {}, onStatistics: () -> Unit = {}, onCatalog: () -> Unit = {}, onPractice: () -> Unit = {}, onLibrary: () -> Unit = {}, onPersonalWord: () -> Unit = {}, onStories: () -> Unit = {}, onWorld: () -> Unit = {}, onRecent: () -> Unit = {}) {
     BackHandler(state.saving || state.step == Step.DECK || state.step == Step.ROUTINE || (state.step == Step.LANGUAGES && state.savedDraft != null)) {
         if (state.step == Step.LANGUAGES) model.cancelEditing() else model.back()
     }
@@ -74,12 +74,12 @@ private val dark = darkColorScheme(primary = Color(0xFFD2D9AC), onPrimary = Colo
                         Step.ERROR -> { Heading("Podemos tentar novamente?"); ErrorText(state.error); Button(onClick = model::load, modifier = Modifier.fillMaxWidth()) { Text("Tentar novamente") } }
                         Step.LANGUAGES -> {
                             Heading("Quais idiomas você quer usar?")
-                            Text("Aprenda em pequenos intervalos, sem precisar ficar com o aplicativo aberto.")
+                            Text("Aprenda em pequenos intervalos, sem precisar ficar com o aplicativo aberto. Português → Português libera vocabulário, concursos e significados.")
                             val options = languageOptions(state.decks, state.draft.source) + state.draft.target
                             LanguagePicker("Meu idioma", state.draft.source, options.distinct(), model::source)
                             LanguagePicker("Quero aprender", state.draft.target, options.distinct(), model::target)
-                            if (state.draft.source == state.draft.target) Text("Escolha idiomas diferentes.", color = MaterialTheme.colorScheme.error)
-                            else if (matchingDecks(state.decks, state.draft.source, state.draft.target).isEmpty()) {
+                            if (state.draft.source == state.draft.target) Text("Modo nativo: o cartão mostra o significado em português.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (matchingDecks(state.decks, state.draft.source, state.draft.target).isEmpty()) {
                                 Text("Ainda não há baralho disponível para este par. Importe um CSV ou consulte os baralhos adicionais.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             ErrorText(state.error)
@@ -93,10 +93,20 @@ private val dark = darkColorScheme(primary = Color(0xFFD2D9AC), onPrimary = Colo
                             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 matchingDecks(state.decks, state.draft.source, state.draft.target).forEach { deck ->
                                     val description = FreeStudyCatalog.all.firstOrNull { it.name == deck.name && deck.source == FreeStudyCatalog.SOURCE && deck.target == FreeStudyCatalog.TARGET && !deck.premium && !deck.imported }?.description
+                                        ?: br.com.palavra.data.content.PortugueseCatalog.all.firstOrNull { it.name == deck.name && deck.source == "pt-BR" && deck.target == "pt-BR" && !deck.premium && !deck.imported }?.description
                                     Choice(deck.name, "${deck.count} cartões · ${if (deck.premium) "premium desbloqueado (simulação)" else "gratuito"} · offline" + (description?.let { "\n$it" } ?: ""), state.draft.deckId == deck.id) { model.chooseDeck(deck.id) }
                                 }
                             }
-                            Text("Palavras, exemplos e classes gramaticais já estão no aparelho. A tradução só será exibida após revelar durante as revisões.")
+                            Text(if (state.draft.source == state.draft.target) "Palavras, exemplos e classes gramaticais já estão no aparelho. O significado só será exibido após revelar durante as revisões." else "Palavras, exemplos e classes gramaticais já estão no aparelho. A tradução só será exibida após revelar durante as revisões.")
+                            Text("Baralhos no widget", style = MaterialTheme.typography.titleMedium)
+                            Text("Marque um ou mais baralhos deste par. Depois, nas configurações, você pode misturar outros idiomas.", style = MaterialTheme.typography.bodySmall)
+                            matchingDecks(state.decks, state.draft.source, state.draft.target).forEach { deck ->
+                                val selected = deck.id in br.com.palavra.domain.schedule.DeckSelection.active(state.draft.deckId, state.draft.deckIds)
+                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(selected, { model.toggleWidgetDeck(deck.id) })
+                                    Text(deck.name)
+                                }
+                            }
                             ErrorText(state.error)
                             NextButton("Continuar", model::next, state.draft.deckId != null)
                             OutlinedButton(onClick = onImport, modifier = Modifier.fillMaxWidth()) { Text("Importar baralho CSV") }
@@ -145,6 +155,7 @@ private val dark = darkColorScheme(primary = Color(0xFFD2D9AC), onPrimary = Colo
                             PalavraNavigationCard(R.drawable.palavra_ic_home, "Casa do Lobinho", "Explore a biblioteca, o café e as Crônicas", onWorld)
                             PalavraNavigationCard(R.drawable.palavra_ic_book, "Treino livre", "Pratique no seu ritmo, sem afetar os ciclos", onPractice)
                             PalavraNavigationCard(R.drawable.palavra_ic_library, "Minha biblioteca", "Acompanhe seu conhecimento adquirido", onLibrary)
+                            PalavraNavigationCard(R.drawable.palavra_ic_search, "Vistas recentemente", "Busque palavras que apareceram no widget", onRecent)
                             PalavraNavigationCard(R.drawable.palavra_ic_plus, "Minhas palavras", "Adicione seu próprio vocabulário", onPersonalWord)
                             PalavraNavigationCard(R.drawable.palavra_ic_map, "Histórias do Lobinho", "Leitura e compreensão em inglês", onStories)
                             Text("Modos de estudo", style = MaterialTheme.typography.titleLarge)
@@ -169,6 +180,29 @@ private val dark = darkColorScheme(primary = Color(0xFFD2D9AC), onPrimary = Colo
                                     Column(Modifier.fillMaxWidth().padding(vertical = 5.dp)) { Text(spec.name); Text("${spec.count} cartões · ${languageName(spec.target)}", style = MaterialTheme.typography.bodySmall) }
                                 }
                             }
+                            Text("Português nativo e concursos", style = MaterialTheme.typography.titleLarge)
+                            br.com.palavra.data.content.PortugueseCatalog.all.forEach { spec ->
+                                val deck = state.decks.firstOrNull { it.name == spec.name && it.source == "pt-BR" && it.target == "pt-BR" && !it.premium && !it.imported && it.count == spec.count }
+                                if (deck != null) {
+                                    val active = deck.id == state.draft.deckId
+                                    OutlinedButton(onClick = { model.selectAvailableDeck(deck.id) }, enabled = !active, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                                        Column(Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
+                                            Text(spec.name, style = MaterialTheme.typography.titleSmall)
+                                            Text(if (active) "Modo atual · ${spec.count} cartões" else "${spec.count} cartões · ${spec.description}", style = MaterialTheme.typography.bodySmall)
+                                        }
+                                    }
+                                }
+                            }
+                            Text("Baralhos no widget", style = MaterialTheme.typography.titleLarge)
+                            Text("Misture, por exemplo, Português — Concursos com Inglês do cotidiano. O widget gira palavras de todos os baralhos marcados.", style = MaterialTheme.typography.bodySmall)
+                            state.decks.filter { it.count > 0 }.forEach { deck ->
+                                val selected = deck.id in br.com.palavra.domain.schedule.DeckSelection.active(state.draft.deckId, state.draft.deckIds)
+                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(selected, { model.toggleWidgetDeck(deck.id) })
+                                    Column { Text(deck.name); Text("${languageName(deck.source)} → ${languageName(deck.target)} · ${deck.count} cartões", style = MaterialTheme.typography.bodySmall) }
+                                }
+                            }
+                            PinWidgetButton()
                             Text("Gírias e abreviações são para situações informais; algumas podem soar rudes. Evite usá-las em provas ou textos formais.", style = MaterialTheme.typography.bodySmall)
                             Button(onClick = { model.changeSettings(Step.LANGUAGES) }, modifier = Modifier.fillMaxWidth()) { Text("Alterar idiomas") }
                             OutlinedButton(onClick = { model.changeSettings(Step.DECK) }, modifier = Modifier.fillMaxWidth()) { Text("Alterar baralho") }
@@ -190,6 +224,13 @@ private val dark = darkColorScheme(primary = Color(0xFFD2D9AC), onPrimary = Colo
     }
 }
 
+@Composable fun PinWidgetButton() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var tip by remember { mutableStateOf<String?>(null) }
+    Button(onClick = { tip = if (br.com.palavra.widget.WidgetPin.request(context)) null else br.com.palavra.widget.WidgetPin.FALLBACK },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Adicionar widget à tela inicial") }
+    tip?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+}
 @Composable private fun Heading(text: String) = Text(text, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
 @Composable private fun ErrorText(error: String?) {
     if (error != null) Text(error, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })

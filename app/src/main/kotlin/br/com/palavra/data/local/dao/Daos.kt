@@ -25,6 +25,10 @@ interface WordDao {
 
     @Insert suspend fun insertAll(words: List<Word>): List<Long>
     @Query("SELECT COUNT(*) FROM Word WHERE deckId = :deckId") suspend fun count(deckId: Long): Int
+    @Query("SELECT * FROM Word WHERE id = :id") suspend fun get(id: Long): Word?
+    @Query("""SELECT w.* FROM Word w JOIN ReviewState r ON r.wordId = w.id
+        WHERE w.deckId IN (:deckIds) AND r.intervaloDias < 120 ORDER BY w.deckId, w.id""")
+    suspend fun exposureCandidates(deckIds: List<Long>): List<Word>
 }
 
 @Dao
