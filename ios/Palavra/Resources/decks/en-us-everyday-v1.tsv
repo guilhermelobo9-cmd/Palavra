@@ -1,0 +1,101 @@
+termo	traducao	exemplo	classeGramatical	tags
+appointment	compromisso agendado; consulta	I have a dentist appointment tomorrow.	substantivo	cotidiano|saude
+afford	ter condições de pagar	We cannot afford a new car right now.	verbo	cotidiano|compras
+borrow	pegar emprestado	Can I borrow your umbrella?	verbo	cotidiano
+lend	emprestar	Could you lend me a pen?	verbo	cotidiano
+receipt	recibo; comprovante	Keep the receipt in case you return the shirt.	substantivo	cotidiano|compras
+refund	reembolso	The store offered me a full refund.	substantivo	cotidiano|compras
+checkout	caixa; área de pagamento	There is a long line at the checkout.	substantivo	cotidiano|compras
+aisle	corredor entre prateleiras	The rice is in the next aisle.	substantivo	cotidiano|compras
+groceries	compras de supermercado	I need to buy groceries after work.	substantivo	cotidiano|compras
+wallet	carteira	I left my wallet at home.	substantivo	cotidiano
+change	troco	Keep the change.	substantivo	cotidiano|compras
+bargain	pechincha; bom negócio	This jacket was a real bargain.	substantivo	cotidiano|compras
+cashier	operador de caixa	The cashier scanned the items.	substantivo	cotidiano|compras
+outlet	tomada elétrica (EUA)	Is there an outlet near this desk?	substantivo	cotidiano|casa
+charger	carregador	My phone charger stopped working.	substantivo	cotidiano|tecnologia
+plug	plugar; conectar	Plug the lamp into the wall.	verbo	cotidiano|casa
+unplug	desconectar da tomada	Unplug the toaster before cleaning it.	verbo	cotidiano|casa
+remote	controle remoto	Where did you put the remote?	substantivo	cotidiano|casa
+shelf	prateleira	Put the books on the top shelf.	substantivo	cotidiano|casa
+drawer	gaveta	The keys are in the kitchen drawer.	substantivo	cotidiano|casa
+blanket	cobertor	Take an extra blanket tonight.	substantivo	cotidiano|casa
+pillow	travesseiro	This pillow is too soft for me.	substantivo	cotidiano|casa
+laundry	roupa para lavar; lavagem de roupa	I do the laundry on Sundays.	substantivo	cotidiano|casa
+chores	tarefas domésticas	We share the household chores.	substantivo	cotidiano|casa
+broom	vassoura	Use the broom to sweep the floor.	substantivo	cotidiano|casa
+mop	esfregão	The mop is behind the door.	substantivo	cotidiano|casa
+leak	vazamento	There is a leak under the sink.	substantivo	cotidiano|casa
+faucet	torneira (EUA)	Turn off the faucet while you brush your teeth.	substantivo	cotidiano|casa
+sink	pia	Wash the cups in the sink.	substantivo	cotidiano|casa
+stove	fogão	The soup is still on the stove.	substantivo	cotidiano|cozinha
+simmer	cozinhar em fogo baixo	Let the sauce simmer for ten minutes.	verbo	cotidiano|cozinha
+slice	fatiar	Slice the bread before serving it.	verbo	cotidiano|cozinha
+peel	descascar	Peel the potatoes before boiling them.	verbo	cotidiano|cozinha
+stir	mexer; misturar	Stir the sauce with a wooden spoon.	verbo	cotidiano|cozinha
+spicy	apimentado	The noodles are quite spicy.	adjetivo	cotidiano|cozinha
+ripe	maduro (fruta)	These bananas are ripe.	adjetivo	cotidiano|cozinha
+leftovers	sobras de comida	We had leftovers for lunch.	substantivo	cotidiano|cozinha
+thirsty	com sede	Are you thirsty after the walk?	adjetivo	cotidiano|saude
+hungry	com fome	I get hungry around noon.	adjetivo	cotidiano
+tired	cansado	I felt tired after the long trip.	adjetivo	cotidiano|saude
+sore	dolorido	My legs are sore after running.	adjetivo	cotidiano|saude
+dizzy	tonto	She felt dizzy when she stood up.	adjetivo	cotidiano|saude
+bruise	hematoma; mancha roxa	He has a bruise on his arm.	substantivo	cotidiano|saude
+itchy	que coça; com coceira	My eyes are itchy today.	adjetivo	cotidiano|saude
+sneeze	espirrar	Dust makes me sneeze.	verbo	cotidiano|saude
+cough	tossir	Cover your mouth when you cough.	verbo	cotidiano|saude
+laundromat	lavanderia de autosserviço (EUA)	I wash my clothes at the laundromat.	substantivo	cotidiano|casa
+bandage	curativo; bandagem	She put a bandage on the cut.	substantivo	cotidiano|saude
+sunscreen	protetor solar	Apply sunscreen before going outside.	substantivo	cotidiano|saude
+pharmacy	farmácia	The pharmacy closes at nine.	substantivo	cotidiano|saude
+sidewalk	calçada (EUA)	Please walk on the sidewalk.	substantivo	cotidiano|viagem
+crosswalk	faixa de pedestres (EUA)	Wait for the light at the crosswalk.	substantivo	cotidiano|viagem
+intersection	cruzamento	Turn right at the next intersection.	substantivo	cotidiano|viagem
+commute	deslocamento regular ao trabalho ou estudo	My commute takes forty minutes.	substantivo	cotidiano|viagem
+fare	tarifa de transporte	How much is the bus fare?	substantivo	cotidiano|viagem
+seatbelt	cinto de segurança	Fasten your seatbelt before we leave.	substantivo	cotidiano|viagem
+detour	desvio de rota	Road repairs caused a detour.	substantivo	cotidiano|viagem
+traffic jam	engarrafamento	We got stuck in a traffic jam.	expressão	cotidiano|viagem
+gate	portão de embarque	Our flight leaves from gate twelve.	substantivo	cotidiano|viagem
+luggage	bagagem	Where can I collect my luggage?	substantivo	cotidiano|viagem
+carry-on	bagagem de mão	This backpack is my carry-on.	substantivo	cotidiano|viagem
+boarding pass	cartão de embarque	Show your boarding pass at the gate.	expressão	cotidiano|viagem
+delay	atraso	The train has a thirty-minute delay.	substantivo	cotidiano|viagem
+abroad	no exterior	She plans to study abroad next year.	advérbio	cotidiano|viagem
+nearby	nas proximidades	Is there a cafe nearby?	advérbio	cotidiano|viagem
+straight ahead	em frente; direto	Go straight ahead until you see the bridge.	expressão	cotidiano|viagem
+reservation	reserva	I made a reservation for two people.	substantivo	cotidiano|viagem
+vacancy	vaga; quarto disponível	The hotel has no vacancy tonight.	substantivo	cotidiano|viagem
+towel	toalha	Could I have another towel, please?	substantivo	cotidiano|viagem
+puddle	poça de água	The child jumped over a puddle.	substantivo	cotidiano|clima
+breeze	brisa	A cool breeze came through the window.	substantivo	cotidiano|clima
+drizzle	garoa	We went out despite the light drizzle.	substantivo	cotidiano|clima
+forecast	previsão (do tempo)	The forecast says it will rain tomorrow.	substantivo	cotidiano|clima
+porch	varanda de entrada	Let's sit on the porch.	substantivo	cotidiano|casa
+slippery	escorregadio	The floor is slippery when wet.	adjetivo	cotidiano
+crowded	lotado	The bus was crowded this morning.	adjetivo	cotidiano|viagem
+quiet	silencioso; tranquilo	We found a quiet place to read.	adjetivo	cotidiano
+cozy	aconchegante	The cabin feels cozy in winter.	adjetivo	cotidiano|casa
+messy	bagunçado	My desk is a little messy.	adjetivo	cotidiano|casa
+tidy	arrumado; organizado	Keep your room tidy.	adjetivo	cotidiano|casa
+awkward	constrangedor; desajeitado	There was an awkward silence in the room.	adjetivo	cotidiano|conversa
+upset	chateado; abalado	He was upset about the canceled trip.	adjetivo	cotidiano|conversa
+relieved	aliviado	I was relieved to find my keys.	adjetivo	cotidiano|conversa
+proud	orgulhoso	She is proud of her progress.	adjetivo	cotidiano|conversa
+curious	curioso	I am curious about how this works.	adjetivo	cotidiano|conversa
+thoughtful	atencioso; cuidadoso	That was a thoughtful gift.	adjetivo	cotidiano|conversa
+punctual	pontual	She is always punctual for meetings.	adjetivo	cotidiano|trabalho
+convenient	conveniente; prático	Is this time convenient for you?	adjetivo	cotidiano|trabalho
+busy	ocupado	I'm busy until three o'clock.	adjetivo	cotidiano|trabalho
+reschedule	reagendar	Can we reschedule our meeting?	verbo	cotidiano|trabalho
+remind	lembrar alguém de algo	Please remind me to call her.	verbo	cotidiano|conversa
+forget	esquecer	Don't forget your umbrella.	verbo	cotidiano
+notice	notar; perceber	Did you notice the new sign?	verbo	cotidiano
+recognize	reconhecer	I didn't recognize him at first.	verbo	cotidiano|conversa
+wonder	perguntar-se; querer saber	I wonder why the shop is closed.	verbo	cotidiano|conversa
+prefer	preferir	I prefer tea to coffee.	verbo	cotidiano|conversa
+suggest	sugerir	Can you suggest a good restaurant?	verbo	cotidiano|conversa
+agree	concordar	I agree with your idea.	verbo	cotidiano|conversa
+apologize	pedir desculpas	He called to apologize for being late.	verbo	cotidiano|conversa
+appreciate	valorizar; agradecer	I really appreciate your help.	verbo	cotidiano|conversa

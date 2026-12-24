@@ -21,6 +21,12 @@ __pycache__/
 .venv/
 venv/
 
+# Xcode
+ios/build/
+ios/**/xcuserdata/
+ios/**/*.xcuserstate
+DerivedData/
+
 # Android / Gradle extras
 *.apk
 *.ap_
