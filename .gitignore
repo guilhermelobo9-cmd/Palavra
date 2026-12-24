@@ -8,6 +8,8 @@ local.properties
 # Signing keys
 *.jks
 *.keystore
+# Public sideload key so GitHub APKs keep the same signature across builds
+!app/sideload.keystore
 
 # OS / editor
 .DS_Store

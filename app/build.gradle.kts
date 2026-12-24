@@ -20,6 +20,24 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    // Same public sideload key on every machine so a new APK can update the installed app.
+    signingConfigs {
+        create("sideload") {
+            storeFile = file("sideload.keystore")
+            storePassword = "android"
+            keyAlias = "palavra"
+            keyPassword = "android"
+        }
+    }
+    buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("sideload")
+        }
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("sideload")
+            isMinifyEnabled = false
+        }
+    }
 }
 room { schemaDirectory("$projectDir/schemas") }
 dependencies {
