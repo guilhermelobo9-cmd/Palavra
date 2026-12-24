@@ -38,7 +38,7 @@ import br.com.palavra.ui.onboarding.languageName
                 Text("Baralho importado. Seu progresso anterior foi preservado.")
                 Button(onClick = { onImported(importedId) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Configurar novo baralho") }
             } else {
-                Text("Escolha um CSV UTF-8 com termo, traducao, exemplo e tags. Termo e tradução são obrigatórios. Separe tags com |. O arquivo pode usar vírgula ou ponto e vírgula.")
+                Text("Escolha um CSV UTF-8 com termo, traducao, exemplo e tags. Termo e tradução (ou significado, no par pt-BR → pt-BR) são obrigatórios. Separe tags com |. O arquivo pode usar vírgula ou ponto e vírgula.")
                 OutlinedTextField(state.name, { model.edit(name = it) }, label = { Text("Nome do baralho") }, singleLine = true, enabled = !state.busy, modifier = Modifier.fillMaxWidth())
                 ImportLanguage("Meu idioma", state.source, !state.busy) { model.edit(source = it) }
                 ImportLanguage("Idioma estudado", state.target, !state.busy) { model.edit(target = it) }

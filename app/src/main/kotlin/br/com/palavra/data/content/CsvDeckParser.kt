@@ -127,7 +127,6 @@ object ImportDeckRules {
         if (name.isBlank() || name.trim().length > 100 || name.any { it.isISOControl() }) return "Informe um nome de baralho de 1 a 100 caracteres."
         val a = language(source); val b = language(target)
         if (a == null || b == null) return "Informe códigos de idioma válidos, como pt-BR, en-US ou es-ES."
-        if (a == b) return "Escolha idiomas diferentes."
         return null
     }
 }

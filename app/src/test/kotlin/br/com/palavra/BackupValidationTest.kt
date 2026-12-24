@@ -22,4 +22,8 @@ class BackupValidationTest {
     @Test fun invalidPreferences() { rejected(valid.copy(preferences=valid.preferences.copy(deckId=8))); rejected(valid.copy(preferences=valid.preferences.copy(idiomaDestino="fr-FR"))); rejected(valid.copy(preferences=valid.preferences.copy(inicioMinutos=-1))) }
     @Test fun invalidFavorite() { rejected(valid.copy(favorites=setOf(99))) }
     @Test fun openSessionValid() { valid.copy(sessions=listOf(session.copy(encerradaEm=null,cartoesRespondidos=0,acertos=0)),cards=listOf(card.copy(reveladoEm=null,respondidoEm=null,avaliacao=null,estado=EstadoCartao.PENDENTE))).validate() }
+    @Test fun nativePortugueseDeckIsValid() {
+        val nativeDeck = Deck(1,"Português — Concursos","pt-BR","pt-BR")
+        valid.copy(decks=listOf(nativeDeck), preferences=Preferencias(idiomaOrigem="pt-BR", idiomaDestino="pt-BR", deckId=1, deckIds=listOf(1))).validate()
+    }
 }

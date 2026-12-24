@@ -1,0 +1,31 @@
+termo	traducao	exemplo	classeGramatical	tags
+portanto	conclusão	O prazo venceu; portanto, o recurso é intempestivo.	conjunção	conectivos|concursos
+contudo	oposição; ressalva	O texto é denso; contudo, a tese está clara.	conjunção	conectivos|concursos
+todavia	oposição	Houve falha formal; todavia, o ato foi convalidado.	conjunção	conectivos|concursos
+entretanto	oposição; contraste	A regra é geral; entretanto, há exceção expressa.	conjunção	conectivos|concursos
+ademais	acréscimo argumentativo	O pedido é tempestivo; ademais, está documentado.	advérbio	conectivos|concursos
+não obstante	concessão; apesar de	Não obstante o atraso, a banca aceitou a justificativa.	expressão	conectivos|concursos
+embora	concessão	Embora o tema seja técnico, a redação pode ser clara.	conjunção	conectivos|concursos
+ainda que	concessão hipotética	Ainda que haja dúvida, o candidato deve responder.	expressão	conectivos|concursos
+mesmo que	concessão	Mesmo que o prazo seja curto, a revisão é obrigatória.	expressão	conectivos|concursos
+caso	condição	Caso falte documento, o pedido será indeferido.	conjunção	conectivos|concursos
+desde que	condição	O benefício será pago desde que os requisitos sejam cumpridos.	expressão	conectivos|concursos
+contanto que	condição	A prorrogação é possível, contanto que haja motivo justo.	expressão	conectivos|concursos
+à medida que	proporção; simultaneidade	À medida que o estudo avança, os erros diminuem.	expressão	conectivos|concursos
+na medida em que	causa ou proporção	A tese se fortalece na medida em que surgem precedentes.	expressão	conectivos|concursos
+em virtude de	causa	O ato foi anulado em virtude de vício insanável.	expressão	conectivos|juridico
+haja vista	causa; tendo em vista	Haja vista a prova documental, o pedido foi deferido.	expressão	conectivos|juridico
+ipso facto	pelo próprio fato	A nulidade do edital torna ipso facto inválida a nomeação.	expressão	juridico|concursos
+data venia	com a devida vênia	Data venia, o entendimento do parecer merece reforma.	expressão	juridico|concursos
+ex officio	por dever do cargo	O juiz pode conhecer a matéria ex officio.	expressão	juridico|concursos
+ad hoc	para este fim específico	Foi criada uma comissão ad hoc para o certame.	expressão	juridico|administrativo
+a priori	antes da experiência; de antemão	Não se deve rejeitar a tese a priori.	expressão	juridico|concursos
+in verbis	nos seguintes termos	O artigo dispõe, in verbis, sobre o prazo recursal.	expressão	juridico|concursos
+erga omnes	com efeito para todos	A decisão em controle concentrado tem eficácia erga omnes.	expressão	juridico|concursos
+ex tunc	desde a origem; efeito retroativo	A anulação do ato ilegal opera efeitos ex tunc.	expressão	juridico|concursos
+ex nunc	a partir de agora; sem retroagir	A revogação produz efeitos ex nunc.	expressão	juridico|concursos
+fumus boni iuris	aparência do bom direito	A liminar exige fumus boni iuris e perigo da demora.	expressão	juridico|concursos
+periculum in mora	perigo da demora	Sem periculum in mora, a tutela de urgência não se justifica.	expressão	juridico|concursos
+devido processo legal	garantia de procedimento justo	Ninguém será privado de bens sem o devido processo legal.	expressão	juridico|concursos
+ampla defesa	direito de se defender por todos os meios lícitos	A ampla defesa inclui ciência, prazo e produção de prova.	expressão	juridico|concursos
+ato administrativo	manifestação da administração com efeitos jurídicos	Todo ato administrativo deve observar competência, forma e finalidade.	substantivo	administrativo|concursos

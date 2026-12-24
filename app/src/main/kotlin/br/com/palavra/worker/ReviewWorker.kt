@@ -38,7 +38,7 @@ internal object ReviewDelivery {
         if (p.exposureMode) {
             notifications.cancelOthers(keepExposure = true)
             if (!mayPublish || slot == null || deck == null) { notifications.cancelExposure(); return@withLock }
-            val exposure = ExposureWords.current(db, p, now)
+            val exposure = ExposureWords.current(db, p, now, PreferencesRepository(context))
             if (exposure == null || exposure.slot.id != slot.id) { notifications.cancelExposure(); return@withLock }
             // At most one delivery per civil-day slot, even if the user dismisses the notification.
             val preferences = PreferencesRepository(context)

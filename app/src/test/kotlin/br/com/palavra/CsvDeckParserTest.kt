@@ -73,7 +73,8 @@ class CsvDeckParserTest {
     @Test fun languageAndName() {
         check(ImportDeckRules.language("PT-br") == "pt-BR")
         check(ImportDeckRules.error("Meu baralho","pt-BR","ja-JP") == null)
-        check(ImportDeckRules.error("x","pt-br","PT-BR") != null)
+        check(ImportDeckRules.error("x","pt-br","PT-BR") == null)
+        check(ImportDeckRules.error("Vocabulário","pt-BR","pt-BR") == null)
         check(ImportDeckRules.error("x","pt_BR","en-US") != null)
         check(ImportDeckRules.error("","pt-BR","en-US") != null)
         check(ImportDeckRules.error("x","und","en-US") != null)

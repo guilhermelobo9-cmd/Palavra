@@ -62,4 +62,18 @@ class BundledDeckSeeder(private val db: PalavraDatabase, context: Context) {
             }
         }
     }
+
+    suspend fun ensurePortugueseInstalled(now: Long = System.currentTimeMillis()) = withContext(Dispatchers.IO) {
+        val validated = PortugueseCatalog.all.map { spec ->
+            spec to assets.open(spec.asset).bufferedReader(Charsets.UTF_8).use { BundledDeckParser.parse(it.readText(), spec.count) }
+        }
+        db.withTransaction {
+            validated.map { (spec, words) ->
+                val existing = db.decks().findBundled(spec.name, PortugueseCatalog.SOURCE, PortugueseCatalog.TARGET)
+                check(existing.size <= 1) { "Baralho embarcado duplicado; progresso preservado." }
+                existing.singleOrNull()?.let { check(db.words().count(it.id) == spec.count) { "Baralho incompleto; progresso preservado." }; it.id }
+                    ?: PalavraRepository(db).createDeck(Deck(nome = spec.name, idiomaOrigem = PortugueseCatalog.SOURCE, idiomaDestino = PortugueseCatalog.TARGET), words, now)
+            }
+        }
+    }
 }

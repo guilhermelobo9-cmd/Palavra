@@ -33,10 +33,10 @@ class ShareWordActivity: ComponentActivity() {
                 if(confirmed) PersonalWordScreen(source,target,{finish()},{},initialTerm=shared)
                 else Surface(Modifier.fillMaxSize()){Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
                     Text("Guardar palavra compartilhada",style=MaterialTheme.typography.headlineSmall)
-                    Text(shared);Text("Confirme o par de idiomas e depois informe a tradução. Nada é salvo automaticamente.")
+                    Text(shared);Text(if (source == target) "Confirme o idioma e depois informe o significado. Nada é salvo automaticamente." else "Confirme o par de idiomas e depois informe a tradução. Nada é salvo automaticamente.")
                     OutlinedTextField(source,{source=it},label={Text("Seu idioma (ex.: pt-BR)")},singleLine=true)
-                    OutlinedTextField(target,{target=it},label={Text("Idioma estudado (ex.: en-US)")},singleLine=true)
-                    val valid=runCatching{val a=java.util.Locale.Builder().setLanguageTag(source).build();val b=java.util.Locale.Builder().setLanguageTag(target).build();a.language.isNotBlank()&&b.language.isNotBlank()&&a!=b}.getOrDefault(false)
+                    OutlinedTextField(target,{target=it},label={Text("Idioma estudado (ex.: pt-BR ou en-US)")},singleLine=true)
+                    val valid=br.com.palavra.domain.language.LanguagePair.valid(source)&&br.com.palavra.domain.language.LanguagePair.valid(target)
                     Button(enabled=ready&&valid,onClick={source=java.util.Locale.forLanguageTag(source).toLanguageTag();target=java.util.Locale.forLanguageTag(target).toLanguageTag();confirmed=true}){Text("Continuar")}
                     TextButton(onClick={finish()}){Text("Cancelar")}
                 }}

@@ -150,9 +150,9 @@ private data class Shelf(val deck: DeckOption, val mastered: Int, val learning: 
                             }
                             Text(question, style = MaterialTheme.typography.headlineSmall)
                             if (mode == PracticeMode.MEANING) w.exemplo?.let { Text(it) }
-                            if (mode == PracticeMode.LISTEN || mode == PracticeMode.MEANING || revealed) {
-                                OutlinedButton(onClick = { speech.speak(w.termo, card.language) }) { Text("Ouvir · offline") }
-                                audioMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                            val termVisible = mode == PracticeMode.MEANING || mode == PracticeMode.SYNONYMS
+                            if (br.com.palavra.domain.audio.PronunciationPolicy.practiceListenAvailable(termVisible, mode == PracticeMode.LISTEN, revealed)) {
+                                br.com.palavra.ui.audio.PronunciationButton(w.termo, card.language, speech, audioMessage)
                             }
                             if (mode == PracticeMode.WRITING) OutlinedTextField(typed, { typed = it }, enabled = !revealed, label = { Text("Escreva no idioma estudado") }, modifier = Modifier.fillMaxWidth())
                             if (!revealed) Button(onClick = { revealed = true }, modifier = Modifier.fillMaxWidth()) { Text("Revelar") }

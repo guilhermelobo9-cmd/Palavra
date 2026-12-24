@@ -26,6 +26,14 @@ class WidgetLayoutPolicyTest {
         check(WidgetLayoutPolicy.exposureLogoHeight(250f, 190f, 1f, true) == 42)
         check(WidgetLayoutPolicy.exposureLogoHeight(250f, 225f, 1f, true) == 52)
         check(WidgetLayoutPolicy.exposureLogoHeight(300f, 260f, 1f, true) == 68)
+        check(WidgetLayoutPolicy.HORIZONTAL_LOGO_ASPECT > 2f)
+    }
+    @Test fun exposureActionsFitCompactAndRoomyHosts() {
+        check(WidgetLayoutPolicy.exposureActionHeight(true) == 36)
+        check(WidgetLayoutPolicy.exposureActionHeight(false) == 42)
+        check(!WidgetLayoutPolicy.exposureShowExample(225f, false))
+        check(WidgetLayoutPolicy.exposureShowExample(260f, false))
+        check(!WidgetLayoutPolicy.exposureShowExample(300f, true))
     }
     @Test fun contextLengthRespectsLayout() {
         check(WidgetLayoutPolicy.contextLines(320f, true) == 1)

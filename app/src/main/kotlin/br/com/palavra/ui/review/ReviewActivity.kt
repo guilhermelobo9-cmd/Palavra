@@ -47,6 +47,7 @@ class ReviewActivity : ComponentActivity() {
     private var theme by mutableStateOf("SISTEMA")
     private var audioMessage by mutableStateOf<String?>(null)
     private var speechLanguage = "en-US"
+    private var sourceLanguage = "pt-BR"
     private var mascotDeck by mutableStateOf("")
     private val speech = lazy { br.com.palavra.ui.audio.OfflineSpeech(this) { audioMessage = it } }
     override fun onStop() { if (speech.isInitialized()) speech.value.stop(); super.onStop() }
@@ -67,6 +68,7 @@ class ReviewActivity : ComponentActivity() {
             val settings = prefs.values.first()
             theme = settings.tema
             speechLanguage = settings.idiomaDestino
+            sourceLanguage = settings.idiomaOrigem
             val snapshot = shared.snapshot()
             if (savedInstanceState == null && snapshot.card?.stimulus?.cardId != requestedCard) { finish(); return@runAction }
             if (!applySnapshot(snapshot)) return@runAction
@@ -129,7 +131,7 @@ class ReviewActivity : ComponentActivity() {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Image(painterResource(br.com.palavra.ui.world.mascotForDeck(mascotDeck)), contentDescription = null, modifier = Modifier.size(46.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("palavra.", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                                Text(br.com.palavra.ui.design.BrandAssets.NAME, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                                 Text("Cartão ${answered + 1} de $total", style = MaterialTheme.typography.labelLarge)
                             }
                         }
@@ -138,7 +140,7 @@ class ReviewActivity : ComponentActivity() {
                         Text(card.termo, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
                         card.exemplo?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
                         TextButton(onClick = { speech.value.speak(card.termo, speechLanguage) }, enabled = !busy,
-                            modifier = Modifier.heightIn(min = 48.dp)) { Text("Ouvir pronúncia · offline") }
+                            modifier = Modifier.heightIn(min = 48.dp)) { Text(br.com.palavra.domain.audio.PronunciationPolicy.BUTTON) }
                         audioMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                         val revealed = answer?.takeIf { it.cardId == card.cardId }
                         if (revealed == null) {
@@ -147,6 +149,7 @@ class ReviewActivity : ComponentActivity() {
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Revelar") }
                         } else {
                             HorizontalDivider()
+                            Text(br.com.palavra.domain.language.LanguagePair.meaningLabel(sourceLanguage, speechLanguage), style = MaterialTheme.typography.labelMedium)
                             Text(revealed.traducao, style = MaterialTheme.typography.headlineSmall,
                                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                             Text("Como você se saiu?")

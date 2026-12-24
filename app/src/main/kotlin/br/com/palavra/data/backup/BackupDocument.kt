@@ -15,7 +15,7 @@ internal data class BackupDocument(
         unique(decks.map { it.id }); unique(words.map { it.id }); unique(states.map { it.wordId }); unique(sessions.map { it.id }); unique(cards.map { it.id }); unique(sessions.map { it.cicloId })
         val ds = decks.associateBy { it.id }; val ws = words.associateBy { it.id }; val ss = sessions.associateBy { it.id }
         require(words.all { it.deckId in ds } && states.map { it.wordId }.toSet() == ws.keys) { "Palavras ou estados sem vínculo." }
-        require(decks.all { it.id > 0 && it.nome.isNotBlank() && it.idiomaOrigem != it.idiomaDestino && validLanguage(it.idiomaOrigem) && validLanguage(it.idiomaDestino) && !(it.isPremium && it.isImportado) }) { "Baralho inválido." }
+        require(decks.all { it.id > 0 && it.nome.isNotBlank() && validLanguage(it.idiomaOrigem) && validLanguage(it.idiomaDestino) && !(it.isPremium && it.isImportado) }) { "Baralho inválido." }
         require(words.all { it.id > 0 && it.termo.isNotBlank() && it.traducao.isNotBlank() && it.tags.all { tag -> tag.isNotBlank() } }) { "Palavra inválida." }
         require(states.all { it.intervaloDias in setOf(0,1,3,7,21,60,120) && it.fatorFacilidade.isFinite() && it.fatorFacilidade > 0 && it.proximaRevisao >= 0 && it.contadorAcertos >= 0 && it.contadorErros >= 0 }) { "Estado de revisão inválido." }
         require(sessions.all { it.id > 0 && it.deckId in ds && it.cicloId.isNotBlank() && it.iniciadaEm >= 0 && it.cartoesRespondidos in 0..3 && it.acertos in 0..it.cartoesRespondidos && (it.encerradaEm == null || it.encerradaEm >= it.iniciadaEm) }) { "Sessão inválida." }

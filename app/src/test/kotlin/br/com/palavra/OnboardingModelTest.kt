@@ -34,5 +34,8 @@ class OnboardingModelTest {
         val p = Draft(deckId = 1, frequency = "60").applyTo(Preferencias(audioAutomatico = true))
         assertTrue(p.audioAutomatico); assertEquals(60, p.frequenciaMinutos); assertEquals(1L, p.deckId)
         assertEquals(Draft.from(p).applyTo(p), p)
+        val native = Draft(source = "pt-BR", target = "pt-BR", deckId = 3).applyTo(Preferencias())
+        assertEquals("pt-BR", native.idiomaOrigem); assertEquals("pt-BR", native.idiomaDestino)
+        assertEquals(listOf(3L), native.activeDeckIds())
     }
 }

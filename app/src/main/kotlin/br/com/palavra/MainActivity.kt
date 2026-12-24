@@ -64,6 +64,7 @@ class MainActivity : ComponentActivity() {
                         6, 7 -> br.com.palavra.ui.practice.LobinhoScreen(state.decks, deckId, lobinhoPage == 6) { lobinhoPage = 5 }
                         3 -> br.com.palavra.ui.practice.PersonalWordScreen(state.draft.source, state.draft.target, { lobinhoPage = 0 }, { model.refreshDecks() })
                         4 -> br.com.palavra.ui.practice.StoryScreen { lobinhoPage = 0 }
+                        8 -> br.com.palavra.ui.history.RecentExposureScreen { lobinhoPage = 0 }
                         else -> br.com.palavra.ui.practice.LobinhoScreen(state.decks, deckId, lobinhoPage == 2) { lobinhoPage = 0 }
                     }
                 } else if (showCatalog) {
@@ -82,7 +83,7 @@ class MainActivity : ComponentActivity() {
                     onImport = { importModel.start(state.draft.source, state.draft.target); showImport = true },
                     onStatistics = { showStatistics = true }, onCatalog = { showCatalog = true },
                     onPractice = { lobinhoPage = 1 }, onLibrary = { lobinhoPage = 2 },
-                    onPersonalWord = { lobinhoPage = 3 }, onStories = { lobinhoPage = 4 }, onWorld = { lobinhoPage = 5 })
+                    onPersonalWord = { lobinhoPage = 3 }, onStories = { lobinhoPage = 4 }, onWorld = { lobinhoPage = 5 }, onRecent = { lobinhoPage = 8 })
             }
         }
     }

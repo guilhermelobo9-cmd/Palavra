@@ -40,9 +40,10 @@ fun main(args: Array<String>) {
     val customized = p.copy(widgetPalette="MEIANOITE", widgetMascot=false, notificationsPaused=true)
     check(Draft.from(customized).applyTo(customized)==customized)
     check(runCatching { customized.copy(widgetPalette="invalid").validate() }.isFailure)
-    check(runCatching { Draft(source="pt-BR",target="pt-BR",deckId=1).applyTo(p) }.isFailure)
-    println("PASS: exact pair filtering, preserving unrelated settings, preference round trip, identical-language rejection")
+    val native = Draft(source="pt-BR",target="pt-BR",deckId=1).applyTo(p)
+    check(native.idiomaOrigem=="pt-BR" && native.idiomaDestino=="pt-BR" && native.activeDeckIds()==listOf(1L))
+    println("PASS: exact pair filtering, preserving unrelated settings, preference round trip, native pt-BR pair")
 }''')
     jar=tmp/'checks.jar'
-    subprocess.run(['kotlinc',str(base/'data/content/BundledDeckParser.kt'),str(base/'ui/onboarding/OnboardingModel.kt'),*map(str,tmp.glob('*.kt')),'-include-runtime','-d',str(jar)],check=True)
+    subprocess.run(['kotlinc',str(base/'data/content/BundledDeckParser.kt'),str(base/'ui/onboarding/OnboardingModel.kt'),str(base/'domain/schedule/DeckSelection.kt'),*map(str,tmp.glob('*.kt')),'-include-runtime','-d',str(jar)],check=True)
     subprocess.run(['java','-jar',str(jar),str(root/'app/src/main/assets/decks/en-us-exams-v1.tsv')],check=True)

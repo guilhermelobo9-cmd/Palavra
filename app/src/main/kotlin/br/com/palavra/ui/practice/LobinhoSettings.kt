@@ -34,6 +34,7 @@ import kotlinx.coroutines.CancellationException
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
     val palettes = linkedMapOf("PADRAO" to "Igual ao tema", "FLORESTA" to "Floresta", "PERGAMINHO" to "Pergaminho", "MEIANOITE" to "Meia-noite", "MINIMALISTA" to "Minimalista")
+    val (speech, audioMessage) = br.com.palavra.ui.audio.rememberOfflineSpeech()
     fun save(transform: (Preferencias) -> Preferencias) {
         if (saving) return
         saving = true; error = false
@@ -57,8 +58,10 @@ import kotlinx.coroutines.CancellationException
         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Palavra do momento", style = MaterialTheme.typography.labelMedium)
             Text(entry.word.termo, style = MaterialTheme.typography.headlineMedium)
+            Text(br.com.palavra.domain.language.LanguagePair.meaningLabel(entry.sourceLanguage, entry.targetLanguage), style = MaterialTheme.typography.labelSmall)
             Text(entry.word.traducao, style = MaterialTheme.typography.titleMedium)
             entry.word.exemplo?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            br.com.palavra.ui.audio.PronunciationButton(entry.word.termo, entry.targetLanguage, speech, audioMessage)
         } }
     }
     Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -75,6 +78,7 @@ import kotlinx.coroutines.CancellationException
         OutlinedButton(onClick = { expanded = !expanded }, enabled = !saving, modifier = Modifier.fillMaxWidth()) { Text("Widget: ${palettes[p.widgetPalette] ?: "Igual ao tema"}") }
         if (expanded) palettes.forEach { (key, label) -> TextButton(onClick = { expanded = false; save { it.copy(widgetPalette = key) } }, enabled = !saving) { Text(label) } }
         Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(p.widgetMascot, { value -> save { it.copy(widgetMascot = value) } }, enabled = !saving); Text("Mostrar lobinho no widget") }
+        br.com.palavra.ui.onboarding.PinWidgetButton()
         Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(p.notificationsPaused, { value -> save { it.copy(notificationsPaused = value) } }, enabled = !saving); Text("Pausar notificações") }
         if (!p.exposureMode) Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(p.widgetQuestion == "CONTEXTO", { value -> save { it.copy(widgetQuestion = if(value) "CONTEXTO" else "SIGNIFICADO") } }, enabled = !saving); Text("Completar frases no widget inicial") }
         if (!p.exposureMode) Text("Quando o contexto não puder ser ocultado ou o widget for compacto, aparece o significado normal.", style = MaterialTheme.typography.bodySmall)

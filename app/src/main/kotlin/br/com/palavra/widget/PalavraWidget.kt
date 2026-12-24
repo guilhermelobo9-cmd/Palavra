@@ -56,6 +56,13 @@ internal fun command(context: Context, cmd: WidgetCommand, card: ActiveCard? = n
     return actionSendBroadcast(intent)
 }
 
+internal fun exposureCommand(context: Context, cmd: ExposureCommand, wordId: Long): Action {
+    val intent = Intent(context, WidgetActionReceiver::class.java).setAction(WidgetActionReceiver.ACTION)
+        .setData(Uri.parse("palavra://widget/exposure/$wordId/${cmd.name}"))
+        .putExtra("exposure", cmd.name).putExtra("wordId", wordId)
+    return actionSendBroadcast(intent)
+}
+
 @Composable private fun Content(state: WidgetSnapshot) {
     val context = LocalContext.current
     val size = LocalSize.current
@@ -114,34 +121,51 @@ internal fun command(context: Context, cmd: WidgetCommand, card: ActiveCard? = n
     }
 }
 
-/** Read-only home widget: both sides visible, no reveal or grading required. */
+/** Home exposure widget: both sides visible, with discreet 1-tap actions. */
 @Composable private fun ExposureContent(brand: WidgetBrand, exposure: ExposureWord) {
     val context = LocalContext.current
     val size = LocalSize.current
     val scale = context.resources.configuration.fontScale
     val compact = size.width < 205.dp || size.height < 190.dp || scale > 1.3f
     val roomy = size.height >= 260.dp && !compact
-    val logoHeight = WidgetLayoutPolicy.exposureLogoHeight(size.width.value, size.height.value, scale, brand.mascot)
+    val logoHeight = if (compact) 0 else WidgetLayoutPolicy.exposureLogoHeight(size.width.value, size.height.value, scale, brand.mascot)
+        .let { if (size.height < 250.dp) 0 else it }
     val open = actionStartActivity(Intent(context, MainActivity::class.java))
-    Column(GlanceModifier.fillMaxSize().background(ImageProvider(brand.bg)).clickable(open)
-        .padding(if (compact) 8.dp else 14.dp),
+    val meaning = br.com.palavra.domain.language.LanguagePair.meaningLabel(exposure.sourceLanguage, exposure.targetLanguage)
+    val actionHeight = WidgetLayoutPolicy.exposureActionHeight(compact).dp
+    Column(GlanceModifier.fillMaxSize().background(ImageProvider(brand.bg))
+        .padding(if (compact) 6.dp else 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
-        if (logoHeight > 0) {
-            // The complete original brand, not the cropped character sticker.
-            // Match the 720:540 image ratio and reserve independent padding.
-            Image(ImageProvider(br.com.palavra.R.drawable.palavra_logo), "Palavra — Lobinho do Saber",
-                GlanceModifier.width((logoHeight * 4f / 3f).dp).height(logoHeight.dp))
-        } else Text("palavra.", style = TextStyle(color = brand.accent, fontSize = 12.sp), maxLines = 1)
-        Spacer(GlanceModifier.height(4.dp))
-        Text(exposure.word.termo, style = TextStyle(color = brand.fg, fontSize = if (compact) 19.sp else if (roomy) 26.sp else 22.sp,
-            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = 2)
-        Text(exposure.word.traducao, style = TextStyle(color = brand.accent, fontSize = if (compact) 15.sp else if (roomy) 19.sp else 17.sp,
-            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = 2)
-        if (!compact && size.height >= 225.dp) {
-            exposure.word.exemplo?.takeIf { it.isNotBlank() }?.let { example ->
-                Spacer(GlanceModifier.height(8.dp))
-                Text(example, style = TextStyle(color = brand.muted, fontSize = 13.sp, textAlign = TextAlign.Center), maxLines = 2)
+        Column(GlanceModifier.fillMaxWidth().defaultWeight().clickable(open),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
+            if (logoHeight > 0) {
+                Image(ImageProvider(brand.wordmark), br.com.palavra.ui.design.BrandAssets.NAME,
+                    GlanceModifier.width((logoHeight * brand.wordmarkAspect).dp).height(logoHeight.dp))
+            } else Text(br.com.palavra.ui.design.BrandAssets.NAME, style = TextStyle(color = brand.accent, fontSize = 12.sp), maxLines = 1)
+            Spacer(GlanceModifier.height(4.dp))
+            Text(exposure.word.termo, style = TextStyle(color = brand.fg, fontSize = if (compact) 18.sp else if (roomy) 24.sp else 20.sp,
+                fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = 2)
+            if (!compact) Text(meaning, style = TextStyle(color = brand.muted, fontSize = 11.sp, textAlign = TextAlign.Center), maxLines = 1)
+            Text(exposure.word.traducao, style = TextStyle(color = brand.accent, fontSize = if (compact) 14.sp else if (roomy) 18.sp else 16.sp,
+                fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = 2)
+            if (WidgetLayoutPolicy.exposureShowExample(size.height.value, compact)) {
+                exposure.word.exemplo?.takeIf { it.isNotBlank() }?.let { example ->
+                    Spacer(GlanceModifier.height(6.dp))
+                    Text(example, style = TextStyle(color = brand.muted, fontSize = 12.sp, textAlign = TextAlign.Center), maxLines = 2)
+                }
             }
+        }
+        Spacer(GlanceModifier.height(4.dp))
+        Row(GlanceModifier.fillMaxWidth()) {
+            Button(ExposureCommandPolicy.compactLabel(ExposureCommand.NEXT, exposure.favorite), exposureCommand(context, ExposureCommand.NEXT, exposure.word.id), GlanceModifier.defaultWeight().height(actionHeight), colors = brand.colors)
+            Spacer(GlanceModifier.width(4.dp))
+            Button(ExposureCommandPolicy.compactLabel(ExposureCommand.KNOWN, exposure.favorite), exposureCommand(context, ExposureCommand.KNOWN, exposure.word.id), GlanceModifier.defaultWeight().height(actionHeight), colors = brand.colors)
+        }
+        Spacer(GlanceModifier.height(4.dp))
+        Row(GlanceModifier.fillMaxWidth()) {
+            Button(ExposureCommandPolicy.compactLabel(ExposureCommand.FAVORITE, exposure.favorite), exposureCommand(context, ExposureCommand.FAVORITE, exposure.word.id), GlanceModifier.defaultWeight().height(actionHeight), colors = brand.colors)
+            Spacer(GlanceModifier.width(4.dp))
+            Button(ExposureCommandPolicy.compactLabel(ExposureCommand.SPEAK, exposure.favorite, compact), exposureCommand(context, ExposureCommand.SPEAK, exposure.word.id), GlanceModifier.defaultWeight().height(actionHeight), colors = brand.colors)
         }
     }
 }

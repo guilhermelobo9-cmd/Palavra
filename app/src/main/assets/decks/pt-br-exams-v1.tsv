@@ -1,0 +1,37 @@
+termo	traducao	exemplo	classeGramatical	tags
+impetrar	pedir formalmente à autoridade	O advogado vai impetrar mandado de segurança.	verbo	concursos|juridico
+indeferir	negar o pedido	A banca pode indeferir o recurso intempestivo.	verbo	concursos|juridico
+preclusão	perda do direito de praticar o ato	Houve preclusão porque o prazo já havia escoado.	substantivo	concursos|juridico
+decadência	perda do direito pelo decurso do prazo	A decadência extingue o próprio direito.	substantivo	concursos|juridico
+prescrição	perda da pretensão pelo decurso do prazo	A prescrição impede a cobrança judicial da dívida.	substantivo	concursos|juridico
+liminar	decisão provisória de urgência	O juiz concedeu liminar para suspender o ato.	substantivo	concursos|juridico
+tutela	proteção jurídica; amparo	A tutela de urgência exige probabilidade do direito.	substantivo	concursos|juridico
+autarquia	entidade da administração indireta	O INSS é exemplo clássico de autarquia.	substantivo	concursos|administrativo
+licitação	procedimento para contratar com o poder público	A licitação busca a proposta mais vantajosa.	substantivo	concursos|administrativo
+pregão	modalidade de licitação para bens comuns	O pregão eletrônico ampliou a disputa entre fornecedores.	substantivo	concursos|administrativo
+empenho	reserva de dotação para a despesa	Sem empenho prévio, a despesa não deve ser realizada.	substantivo	concursos|administrativo
+liquidação	verificação do direito do credor	A liquidação confirma o valor devido após a entrega.	substantivo	concursos|administrativo
+peculato	apropriação de bem público pelo funcionário	O peculato é crime contra a administração pública.	substantivo	concursos|juridico
+improbidade	desonestidade no exercício da função	A improbidade administrativa pode gerar perda do cargo.	substantivo	concursos|juridico
+discricionário	ato com margem de escolha do administrador	O ato discricionário ainda deve respeitar a lei.	adjetivo	concursos|administrativo
+vinculado	ato sem liberdade de escolha	No ato vinculado, a lei já define a conduta.	adjetivo	concursos|administrativo
+avocação	chamar para si competência de órgão inferior	A avocação deve ser excepcional e motivada.	substantivo	concursos|administrativo
+delegação	transferência do exercício da competência	A delegação não transfere a titularidade do cargo.	substantivo	concursos|administrativo
+convalidação	correção de vício sanável do ato	A convalidação preserva o ato com defeito menor.	substantivo	concursos|administrativo
+anulação	desfazimento do ato ilegal	A anulação opera efeitos retroativos.	substantivo	concursos|administrativo
+revogação	desfazimento do ato válido por conveniência	A revogação não apaga os efeitos já produzidos.	substantivo	concursos|administrativo
+motivação	exposição dos fundamentos do ato	A motivação permite controlar a legalidade da decisão.	substantivo	concursos|administrativo
+publicidade	dever de transparência dos atos públicos	A publicidade é princípio expresso da administração.	substantivo	concursos|administrativo
+impessoalidade	vedação a favorecimentos pessoais	A impessoalidade impede perseguições e privilégios.	substantivo	concursos|administrativo
+moralidade	dever de honestidade e lealdade	A moralidade administrativa vai além da legalidade estrita.	substantivo	concursos|administrativo
+isonomia	igualdade de tratamento	A isonomia veda distinções sem fundamento razoável.	substantivo	concursos|juridico
+contraditório	direito de conhecer e rebater a acusação	O contraditório exige ciência prévia dos fatos.	substantivo	concursos|juridico
+coisa julgada	decisão de que não cabe mais recurso	A coisa julgada estabiliza a solução do processo.	substantivo	concursos|juridico
+usucapião	aquisição da propriedade pelo tempo de posse	A usucapião exige posse mansa, pacífica e contínua.	substantivo	concursos|juridico
+fideicomisso	disposição em favor de alguém com encargo sucessivo	O fideicomisso impõe transmitir o bem ao fideicomissário.	substantivo	concursos|juridico
+anticrese	entrega do imóvel ao credor para receber frutos	Na anticrese, os frutos abatem a dívida.	substantivo	concursos|juridico
+enfiteuse	direito real de uso perpétuo de imóvel alheio	A enfiteuse foi restringida pelo Código Civil.	substantivo	concursos|juridico
+habeas corpus	remédio contra ilegalidade à liberdade de locomoção	O habeas corpus protege o direito de ir e vir.	substantivo	concursos|juridico
+mandado de segurança	ação contra ato ilegal de autoridade	O mandado de segurança exige direito líquido e certo.	substantivo	concursos|juridico
+ação popular	ação do cidadão contra lesão ao patrimônio público	Qualquer cidadão pode ajuizar ação popular.	substantivo	concursos|juridico
+controle concentrado	fiscalização abstrata da constitucionalidade	O controle concentrado cabe, em regra, ao STF.	substantivo	concursos|juridico
