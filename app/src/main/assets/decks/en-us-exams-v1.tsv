@@ -1,0 +1,121 @@
+termo	traducao	exemplo	classeGramatical	tags
+achieve	alcançar; realizar	The team achieved its main goal.	verbo	estudo
+acquire	adquirir	Students acquire new skills through practice.	verbo	estudo
+address	abordar; tratar de	The report addresses several public health issues.	verbo	administracao
+allocate	alocar; distribuir	The agency allocated funds to rural schools.	verbo	administracao
+assess	avaliar	The committee will assess each application.	verbo	administracao
+assume	presumir; assumir	Do not assume that all results are accurate.	verbo	raciocinio
+avoid	evitar	Drivers should avoid unnecessary risks.	verbo	geral
+benefit	beneficiar	The new policy may benefit low-income families.	verbo	politicas_publicas
+clarify	esclarecer	The author clarifies the meaning of the concept.	verbo	leitura
+comply	cumprir; obedecer	Applicants must comply with the regulations.	verbo	administracao
+conduct	conduzir; realizar	Researchers conducted a survey last year.	verbo	pesquisa
+contribute	contribuir	Education can contribute to economic growth.	verbo	politicas_publicas
+convey	transmitir; comunicar	The passage conveys a sense of urgency.	verbo	leitura
+determine	determinar	The data help determine the cause of the problem.	verbo	pesquisa
+disclose	divulgar; revelar	Officials must disclose potential conflicts of interest.	verbo	administracao
+distinguish	distinguir	Readers must distinguish facts from opinions.	verbo	leitura
+enhance	aprimorar; melhorar	Training can enhance professional performance.	verbo	estudo
+ensure	garantir; assegurar	The procedure ensures equal access to services.	verbo	administracao
+establish	estabelecer	The law establishes minimum safety standards.	verbo	administracao
+evaluate	avaliar	Experts evaluate the effectiveness of the policy.	verbo	pesquisa
+exceed	exceder; ultrapassar	Costs must not exceed the approved budget.	verbo	administracao
+expand	expandir; ampliar	The city plans to expand its transport network.	verbo	politicas_publicas
+fulfill	cumprir; satisfazer	Candidates must fulfill all eligibility requirements.	verbo	administracao
+highlight	destacar	The article highlights the importance of prevention.	verbo	leitura
+implement	implementar	The government will implement the new program.	verbo	administracao
+imply	implicar; sugerir	These findings imply that further research is needed.	verbo	leitura
+infer	inferir	Readers can infer the author's attitude from the tone.	verbo	leitura
+issue	emitir; expedir	The department will issue a new certificate.	verbo	administracao
+maintain	manter	Public institutions must maintain accurate records.	verbo	administracao
+obtain	obter	Participants must obtain written consent.	verbo	pesquisa
+occur	ocorrer	Most errors occur during the final stage.	verbo	geral
+prevent	prevenir; impedir	Early intervention can prevent serious complications.	verbo	politicas_publicas
+provide	fornecer; oferecer	The library provides free access to information.	verbo	politicas_publicas
+require	exigir; requerer	The position requires relevant experience.	verbo	administracao
+retain	reter; conservar	Regular practice helps students retain information.	verbo	estudo
+seek	buscar; procurar	The organization seeks practical solutions.	verbo	geral
+submit	enviar; apresentar	Applicants must submit their documents by Friday.	verbo	administracao
+undergo	passar por; submeter-se a	The proposal will undergo a technical review.	verbo	administracao
+withdraw	retirar; retirar-se	Participants may withdraw from the study at any time.	verbo	pesquisa
+accountability	responsabilização; prestação de contas	Transparency strengthens public accountability.	substantivo	administracao
+achievement	realização; conquista	Passing the exam was a significant achievement.	substantivo	estudo
+approach	abordagem; método	The study proposes a different approach to the issue.	substantivo	pesquisa
+assessment	avaliação	The assessment measures reading comprehension.	substantivo	estudo
+assumption	pressuposto; suposição	The argument relies on an untested assumption.	substantivo	raciocinio
+awareness	conscientização; consciência	The campaign raises awareness of environmental risks.	substantivo	politicas_publicas
+barrier	barreira; obstáculo	Limited internet access remains a barrier to education.	substantivo	politicas_publicas
+bias	viés; parcialidade	The researchers tried to reduce selection bias.	substantivo	pesquisa
+challenge	desafio	Reducing inequality is a major challenge.	substantivo	politicas_publicas
+claim	alegação; afirmação	The author supports the claim with evidence.	substantivo	leitura
+compliance	conformidade; cumprimento	The inspection checks compliance with safety rules.	substantivo	administracao
+concern	preocupação	Data privacy is a growing concern.	substantivo	geral
+constraint	restrição; limitação	The project faces a financial constraint.	substantivo	administracao
+criterion	critério	Accuracy is the main criterion for selection.	substantivo	administracao
+deadline	prazo final	Applications received after the deadline will be rejected.	substantivo	administracao
+demand	demanda; procura	Demand for public transport increased this year.	substantivo	politicas_publicas
+discrepancy	discrepância; divergência	The audit found a discrepancy in the records.	substantivo	administracao
+evidence	evidência; prova	The conclusion is based on reliable evidence.	substantivo	pesquisa
+expenditure	despesa; gasto	The report examines public expenditure on education.	substantivo	administracao
+finding	achado; resultado	The main finding supports the original hypothesis.	substantivo	pesquisa
+framework	estrutura; referencial	The framework guides policy development.	substantivo	administracao
+gap	lacuna; diferença	The program aims to close the achievement gap.	substantivo	politicas_publicas
+guideline	diretriz; orientação	The new guideline explains how to report incidents.	substantivo	administracao
+income	renda	Household income affects access to essential services.	substantivo	politicas_publicas
+insight	compreensão; percepção	The interviews provide insight into local needs.	substantivo	pesquisa
+liability	responsabilidade legal	The contract defines the company's liability.	substantivo	administracao
+measure	medida	The council adopted a measure to reduce waste.	substantivo	politicas_publicas
+outcome	resultado; desfecho	The outcome depends on several factors.	substantivo	pesquisa
+overview	visão geral; panorama	The introduction gives an overview of the topic.	substantivo	leitura
+policy	política; diretriz institucional	The agency revised its hiring policy.	substantivo	administracao
+premise	premissa	The argument begins with a questionable premise.	substantivo	raciocinio
+provision	disposição; cláusula	A provision of the law protects personal data.	substantivo	administracao
+purpose	finalidade; propósito	The purpose of the survey is to identify local needs.	substantivo	leitura
+requirement	requisito; exigência	A valid identity document is a basic requirement.	substantivo	administracao
+resource	recurso	Water is a limited natural resource.	substantivo	politicas_publicas
+scope	escopo; abrangência	The scope of the research excludes private schools.	substantivo	pesquisa
+shortcoming	deficiência; ponto fraco	The review identifies a major shortcoming of the method.	substantivo	pesquisa
+stakeholder	parte interessada	Each stakeholder was invited to discuss the plan.	substantivo	administracao
+survey	levantamento; pesquisa	The survey collected responses from 500 residents.	substantivo	pesquisa
+threshold	limiar; limite	The income threshold determines eligibility.	substantivo	administracao
+trend	tendência	The graph reveals a downward trend in unemployment.	substantivo	leitura
+welfare	bem-estar	The reforms aim to improve social welfare.	substantivo	politicas_publicas
+adequate	adequado; suficiente	The facility has adequate space for patients.	adjetivo	geral
+affordable	acessível financeiramente	The city needs more affordable housing.	adjetivo	politicas_publicas
+apparent	aparente; evidente	There is an apparent contradiction in the text.	adjetivo	leitura
+available	disponível	Additional information is available at the library.	adjetivo	geral
+aware	ciente; consciente	Employees must be aware of their responsibilities.	adjetivo	administracao
+comprehensive	abrangente; completo	The committee prepared a comprehensive report.	adjetivo	leitura
+consistent	coerente; consistente	The results are consistent with earlier studies.	adjetivo	pesquisa
+current	atual; vigente	The current rules apply to all applicants.	adjetivo	administracao
+efficient	eficiente	An efficient system reduces administrative costs.	adjetivo	administracao
+eligible	elegível; apto	Only eligible candidates may take the exam.	adjetivo	administracao
+equivalent	equivalente	The two qualifications are considered equivalent.	adjetivo	administracao
+essential	essencial	Clean water is essential for human health.	adjetivo	politicas_publicas
+feasible	viável; exequível	The proposal is technically feasible.	adjetivo	administracao
+former	anterior; antigo	A former employee provided the documents.	adjetivo	leitura
+likely	provável	Further changes are likely next year.	adjetivo	raciocinio
+mandatory	obrigatório	Attendance at the training session is mandatory.	adjetivo	administracao
+mutual	mútuo; recíproco	The agreement is based on mutual trust.	adjetivo	geral
+overall	geral; global	The overall performance of the program improved.	adjetivo	pesquisa
+prior	prévio; anterior	Prior experience is not required for this position.	adjetivo	administracao
+relevant	relevante; pertinente	Include only relevant information in your answer.	adjetivo	estudo
+reliable	confiável	The study uses reliable sources of information.	adjetivo	pesquisa
+significant	significativo; importante	The data show a significant increase in demand.	adjetivo	pesquisa
+sufficient	suficiente	There is sufficient evidence to support the conclusion.	adjetivo	pesquisa
+sustainable	sustentável	The plan promotes sustainable development.	adjetivo	politicas_publicas
+accordingly	consequentemente; de acordo com isso	The rules changed, and the agency acted accordingly.	advérbio	conectivos
+actually	na verdade; de fato	The policy actually reduced costs rather than increasing them.	advérbio	leitura
+barely	mal; quase não	The available funds were barely enough to cover expenses.	advérbio	leitura
+furthermore	além disso	The method is inexpensive; furthermore, it is easy to use.	advérbio	conectivos
+hardly	mal; dificilmente	The text hardly mentions environmental concerns.	advérbio	leitura
+however	contudo; entretanto	The evidence is limited; however, the results are promising.	advérbio	conectivos
+nevertheless	não obstante; ainda assim	The task was difficult; nevertheless, the team completed it.	advérbio	conectivos
+otherwise	caso contrário; de outro modo	Submit the form today; otherwise, your request may be delayed.	advérbio	conectivos
+therefore	portanto; por conseguinte	The data are incomplete; therefore, no firm conclusion is possible.	advérbio	conectivos
+although	embora	Although the sample was small, the results were useful.	conjunção	conectivos
+unless	a menos que	The application will be rejected unless all fields are completed.	conjunção	conectivos
+whereas	enquanto que; ao passo que	Urban demand increased, whereas rural demand declined.	conjunção	conectivos
+whether	se	The study examines whether the intervention is effective.	conjunção	conectivos
+despite	apesar de	Despite the delay, the project remained within budget.	preposição	conectivos
+throughout	ao longo de; por todo	The guidelines apply throughout the organization.	preposição	leitura

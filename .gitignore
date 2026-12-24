@@ -1,0 +1,33 @@
+.gradle/
+.idea/
+**/build/
+build/
+local.properties
+*.iml
+
+# Signing keys
+*.jks
+*.keystore
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Android / Gradle extras
+*.apk
+*.ap_
+*.aab
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+.kotlin/
