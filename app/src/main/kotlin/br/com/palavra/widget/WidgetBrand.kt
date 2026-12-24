@@ -28,7 +28,12 @@ internal class WidgetBrand(context: Context, theme: String, palette: String = "P
     val fg = ColorProvider(Color(colorset.fg))
     val accent = ColorProvider(Color(colorset.accent))
     val muted = ColorProvider(Color(colorset.muted))
-    val colors = ButtonDefaults.buttonColors(backgroundColor = ColorProvider(Color(colorset.button)), contentColor = ColorProvider(Color(colorset.buttonText)))
+    // Glance ButtonDefaults.buttonColors is @Composable, so resolve it at the call site.
+    val colors
+        @Composable get() = ButtonDefaults.buttonColors(
+            backgroundColor = ColorProvider(Color(colorset.button)),
+            contentColor = ColorProvider(Color(colorset.buttonText))
+        )
     private data class WidgetColors(val bg: Int, val fg: Long, val accent: Long, val muted: Long, val button: Long, val buttonText: Long)
 }
 
