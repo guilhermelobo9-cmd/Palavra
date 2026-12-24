@@ -30,16 +30,16 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Unit tests and debug assemble
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+      - name: Unit tests and phone APK
+        run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
 
       - name: Prepare phone APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk Palavra.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Palavra.apk
 
-      - name: Upload debug APK artifact
+      - name: Upload phone APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: palavra-debug-apk
+          name: palavra-apk
           path: Palavra.apk
           if-no-files-found: error
 
