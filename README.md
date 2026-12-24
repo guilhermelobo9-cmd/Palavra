@@ -9,7 +9,7 @@ O app iOS fica em `ios/`. Ele é offline, usa os mesmos baralhos TSV, o mesmo mo
 Requisitos: macOS com Xcode 16 e um simulador de iPhone com iOS 17 ou mais recente.
 
 ```bash
-xcodebuild -project ios/Palavra.xcodeproj -scheme Palavra -destination 'platform=iOS Simulator,name=iPhone 16' test
+xcodebuild -project ios/Palavra.xcodeproj -scheme Palavra -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
 
 Abra `ios/Palavra.xcodeproj` no Xcode para instalar no simulador ou em um iPhone. O widget **Palavra** pode ser adicionado à tela inicial e à tela bloqueada. Na tela bloqueada a tradução permanece oculta.
