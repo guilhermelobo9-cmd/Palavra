@@ -47,6 +47,7 @@ private data class RecentCard(val wordId: Long, val term: String, val meaning: S
     }
     val visible = cards.filter { ExposureHistory.matches(query, it.term, it.meaning, it.example, it.deck) }
     val clock = DateTimeFormatter.ofPattern("dd/MM HH:mm")
+    val (speech, audioMessage) = br.com.palavra.ui.audio.rememberOfflineSpeech()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -54,6 +55,7 @@ private data class RecentCard(val wordId: Long, val term: String, val meaning: S
             Text("Vistas recentemente", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             Text("Palavras que o widget mostrou. A busca encontra termo, significado, exemplo ou baralho.")
             OutlinedTextField(query, { query = it }, label = { Text("Buscar") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            audioMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             when {
                 loading -> CircularProgressIndicator()
                 failure -> Text("Não foi possível carregar o histórico.", color = MaterialTheme.colorScheme.error)
@@ -65,6 +67,7 @@ private data class RecentCard(val wordId: Long, val term: String, val meaning: S
                             Text(card.term, style = MaterialTheme.typography.headlineSmall)
                             Text(Instant.ofEpochMilli(card.seenAt).atZone(ZoneId.systemDefault()).format(clock), style = MaterialTheme.typography.bodySmall)
                             card.example?.let { Text(it) }
+                            br.com.palavra.ui.audio.PronunciationButton(card.term, card.target, speech, audioMessage, showStatus = false)
                             if (card.wordId in revealed) {
                                 Text(LanguagePair.meaningLabel(card.source, card.target), style = MaterialTheme.typography.labelMedium)
                                 Text(card.meaning, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)

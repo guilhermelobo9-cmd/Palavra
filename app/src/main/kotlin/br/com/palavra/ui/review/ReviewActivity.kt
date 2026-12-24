@@ -140,7 +140,7 @@ class ReviewActivity : ComponentActivity() {
                         Text(card.termo, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
                         card.exemplo?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
                         TextButton(onClick = { speech.value.speak(card.termo, speechLanguage) }, enabled = !busy,
-                            modifier = Modifier.heightIn(min = 48.dp)) { Text("Ouvir pronúncia · offline") }
+                            modifier = Modifier.heightIn(min = 48.dp)) { Text(br.com.palavra.domain.audio.PronunciationPolicy.BUTTON) }
                         audioMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                         val revealed = answer?.takeIf { it.cardId == card.cardId }
                         if (revealed == null) {

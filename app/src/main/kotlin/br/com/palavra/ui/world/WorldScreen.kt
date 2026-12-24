@@ -299,6 +299,7 @@ internal fun mascotForDeck(name: String): Int = when {
     var loading by remember { mutableStateOf(true) }; var failure by remember { mutableStateOf(false) }; var reload by remember { mutableIntStateOf(0) }
     var index by remember { mutableIntStateOf(0) }; var revealed by remember { mutableStateOf(false) }
     val scope=rememberCoroutineScope(); var message by remember { mutableStateOf("") }; var busy by remember { mutableStateOf(false) }
+    val (speech, audioMessage) = br.com.palavra.ui.audio.rememberOfflineSpeech()
     LaunchedEffect(decks, favorites, onlyFavorites, reload) {
         loading=true; failure=false; revealed=false; index=0; cards=emptyList()
         try { cards=db.withTransaction { decks.flatMap { d -> db.words().practiceWords(d.id,false).mapNotNull { w ->
@@ -316,6 +317,7 @@ internal fun mascotForDeck(name: String): Int = when {
         if(item==null){Text(if(visibleCards.isEmpty()) "Nenhum termo encontrado neste conjunto. Marque favoritos no treino livre ou revise palavras." else "Fim deste conjunto.");if(visibleCards.isNotEmpty()) Button(onClick={index=0;revealed=false}){Text("Recomeçar")}}
         else Card(Modifier.fillMaxWidth()){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
             Text("${index+1}/${visibleCards.size} · ${item.deck}");Text(item.word.termo,style=MaterialTheme.typography.headlineSmall);item.word.exemplo?.let{Text(it)}
+            br.com.palavra.ui.audio.PronunciationButton(item.word.termo, item.target, speech, audioMessage)
             if(!revealed) Button(onClick={revealed=true}){Text("Revelar")}
             else { Text(item.word.traducao,style=MaterialTheme.typography.titleLarge); WorldLessons.aid(item.word.termo)?.takeIf { item.target == "en-US" && item.public }?.let{Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { PalavraGlyph(when(it.symbol) { "🚇" -> R.drawable.palavra_ic_tunnel; "💭" -> R.drawable.palavra_ic_cloud; "🪨" -> R.drawable.palavra_ic_rock; "🛍" -> R.drawable.palavra_ic_bag; "🤫" -> R.drawable.palavra_ic_quiet; "🪢" -> R.drawable.palavra_ic_rope; "✏" -> R.drawable.palavra_ic_pen; else -> R.drawable.palavra_ic_book }); Text(it.association, Modifier.weight(1f)) }}
                 OutlinedButton(enabled=!busy,onClick={busy=true;scope.launch {try{prefs.toggleFavorite(item.word.id)}catch(e:CancellationException){throw e}catch(_:Exception){message="Não foi possível alterar o favorito."}finally{busy=false}}}){Text(if(item.word.id in favorites) "Remover favorito" else "Favoritar")}

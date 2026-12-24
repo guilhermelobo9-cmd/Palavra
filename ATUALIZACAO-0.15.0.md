@@ -6,4 +6,5 @@
 - Vários baralhos podem girar no widget; o `deckId` antigo continua válido.
 - Botão para fixar o widget na tela inicial, com dica se o launcher não permitir.
 - Tela pesquisável **Vistas recentemente**.
+- Opção **Ouvir pronúncia · offline** na palavra do momento, no treino, no Grimório e no histórico. O widget usa **Ouvir** no tamanho compacto e **Pronúncia** quando há espaço. A voz continua local, só no idioma estudado.
 - Schema Room permanece v1; histórico e seleção múltipla ficam no DataStore.

@@ -34,6 +34,7 @@ import kotlinx.coroutines.CancellationException
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
     val palettes = linkedMapOf("PADRAO" to "Igual ao tema", "FLORESTA" to "Floresta", "PERGAMINHO" to "Pergaminho", "MEIANOITE" to "Meia-noite", "MINIMALISTA" to "Minimalista")
+    val (speech, audioMessage) = br.com.palavra.ui.audio.rememberOfflineSpeech()
     fun save(transform: (Preferencias) -> Preferencias) {
         if (saving) return
         saving = true; error = false
@@ -60,6 +61,7 @@ import kotlinx.coroutines.CancellationException
             Text(br.com.palavra.domain.language.LanguagePair.meaningLabel(entry.sourceLanguage, entry.targetLanguage), style = MaterialTheme.typography.labelSmall)
             Text(entry.word.traducao, style = MaterialTheme.typography.titleMedium)
             entry.word.exemplo?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            br.com.palavra.ui.audio.PronunciationButton(entry.word.termo, entry.targetLanguage, speech, audioMessage)
         } }
     }
     Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

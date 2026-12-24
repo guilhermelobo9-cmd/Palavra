@@ -165,7 +165,7 @@ internal fun exposureCommand(context: Context, cmd: ExposureCommand, wordId: Lon
         Row(GlanceModifier.fillMaxWidth()) {
             Button(ExposureCommandPolicy.compactLabel(ExposureCommand.FAVORITE, exposure.favorite), exposureCommand(context, ExposureCommand.FAVORITE, exposure.word.id), GlanceModifier.defaultWeight().height(actionHeight), colors = brand.colors)
             Spacer(GlanceModifier.width(4.dp))
-            Button(ExposureCommandPolicy.compactLabel(ExposureCommand.SPEAK, exposure.favorite), exposureCommand(context, ExposureCommand.SPEAK, exposure.word.id), GlanceModifier.defaultWeight().height(actionHeight), colors = brand.colors)
+            Button(ExposureCommandPolicy.compactLabel(ExposureCommand.SPEAK, exposure.favorite, compact), exposureCommand(context, ExposureCommand.SPEAK, exposure.word.id), GlanceModifier.defaultWeight().height(actionHeight), colors = brand.colors)
         }
     }
 }

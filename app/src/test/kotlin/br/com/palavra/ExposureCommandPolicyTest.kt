@@ -21,6 +21,7 @@ class ExposureCommandPolicyTest {
         check(ExposureCommandPolicy.compactLabel(ExposureCommand.FAVORITE, false) == "Grimório")
         check(ExposureCommandPolicy.compactLabel(ExposureCommand.FAVORITE, true) == "No Grimório")
         check(ExposureCommandPolicy.compactLabel(ExposureCommand.SPEAK, false) == "Ouvir")
+        check(ExposureCommandPolicy.compactLabel(ExposureCommand.SPEAK, false, compact = false) == "Pronúncia")
         check(WidgetPin.supported(true) && !WidgetPin.supported(false))
         check(WidgetPin.FALLBACK.contains("seletor de widgets"))
     }
