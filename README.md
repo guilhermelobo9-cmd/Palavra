@@ -1,3 +1,19 @@
+# Palavra 0.14.1
+
+Aplicativo Android nativo (Kotlin, Jetpack Compose, Room). A primeira compilação usa o Gradle Wrapper incluído neste repositório.
+
+## Compilar
+
+Requisitos: JDK 17, Android SDK Platform 37.0 (`platforms;android-37.0`) e SDK Build-Tools 36.0.0 ou 37.0.0.
+
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```
+
+O APK debug fica em `app/build/outputs/apk/debug/app-debug.apk`. O schema Room v1 gerado está em `app/schemas`.
+
+Versões: AGP 9.1.1, Gradle 9.3.1, Kotlin 2.2.10, KSP 2.2.10-2.0.2, compileSdk/targetSdk 37, minSdk 26.
+
 # Palavra 0.10.0
 
 Veja [ATUALIZACAO-0.10.0.md](ATUALIZACAO-0.10.0.md) para novidades, instalação e limitações.
