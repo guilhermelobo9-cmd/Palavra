@@ -6,7 +6,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -30,5 +30,50 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Unit tests and debug assemble
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+      - name: Unit tests and phone APK
+        run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
+
+      - name: Prepare phone APK
+        run: cp app/build/outputs/apk/release/app-release.apk Palavra.apk
+
+      - name: Upload phone APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: palavra-apk
+          path: Palavra.apk
+          if-no-files-found: error
+
+      - name: Publish phone-installable APK
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SHORT_SHA="${GITHUB_SHA::7}"
+          TAG="apk-${SHORT_SHA}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Palavra.apk --clobber
+          else
+            gh release create "$TAG" Palavra.apk \
+              --title "Palavra APK ${SHORT_SHA}" \
+              --notes-file .github/apk-install.md \
+              --prerelease
+          fi
+          {
+            echo "## Instalar no celular"
+            echo
+            echo "Baixe o APK direto, sem ZIP:"
+            echo "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/Palavra.apk"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            if gh release view apk-latest >/dev/null 2>&1; then
+              gh release upload apk-latest Palavra.apk --clobber
+            else
+              gh release create apk-latest Palavra.apk \
+                --title "Palavra APK mais recente" \
+                --notes-file .github/apk-install.md \
+                --prerelease
+            fi
+            echo "https://github.com/${GITHUB_REPOSITORY}/releases/download/apk-latest/Palavra.apk" >> "$GITHUB_STEP_SUMMARY"
+          fi

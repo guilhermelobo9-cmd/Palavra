@@ -14,6 +14,17 @@ O APK debug fica em `app/build/outputs/apk/debug/app-debug.apk`. O schema Room v
 
 Versões: AGP 9.1.1, Gradle 9.3.1, Kotlin 2.2.10, KSP 2.2.10-2.0.2, compileSdk/targetSdk 37, minSdk 26.
 
+## Instalar no celular
+
+O Android instala o arquivo `Palavra.apk`. O ZIP do repositório e o ZIP dos artefatos do GitHub Actions não instalam o app.
+
+1. Abra a [versão mais recente do APK](https://github.com/guilhermelobo9-cmd/Palavra/releases/download/apk-latest/Palavra.apk) no navegador do celular Android.
+2. Confira se o arquivo baixado termina com `.apk` e toque nele.
+3. Permita a instalação desse aplicativo. Se o Play Protect avisar, escolha instalar mesmo assim.
+4. Se a tela ficar em **Instalando** ou **Verificando**, espere até um minuto.
+
+Use um celular Android 8 ou mais recente.
+
 # Palavra 0.10.0
 
 Veja [ATUALIZACAO-0.10.0.md](ATUALIZACAO-0.10.0.md) para novidades, instalação e limitações.
