@@ -62,8 +62,11 @@ private val dark = darkColorScheme(primary = Color(0xFFD2D9AC), onPrimary = Colo
             key(state.step) {
                 Column(Modifier.widthIn(max = 600.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Image(painterResource(R.drawable.palavra_logo), contentDescription = "Palavra — Lobinho do Saber",
-                        modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 210.dp).fillMaxWidth().height(148.dp))
+                    Image(
+                        painterResource(br.com.palavra.ui.design.BrandAssets.squareLogo(state.draft.theme, isSystemInDarkTheme())),
+                        contentDescription = br.com.palavra.ui.design.BrandAssets.NAME,
+                        modifier = Modifier.align(Alignment.CenterHorizontally).size(168.dp)
+                    )
                     val number = when (state.step) { Step.LANGUAGES -> 1; Step.DECK -> 2; Step.ROUTINE -> 3; else -> null }
                     if (number != null) {
                         Text("Configuração · etapa $number de 3", style = MaterialTheme.typography.labelLarge)

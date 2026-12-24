@@ -4,6 +4,7 @@ package br.com.palavra.widget
 internal object WidgetLayoutPolicy {
     fun fullReviewOnly(width: Float, height: Float, fontScale: Float, revealed: Boolean): Boolean =
         fontScale > 1.3f || width < 225f || height < (if (revealed) 300f else 205f)
+    const val HORIZONTAL_LOGO_ASPECT = 960f / 453f
     /** Keep the full wordmark proportional; text-only on very small widgets. */
     fun exposureLogoHeight(width: Float, height: Float, fontScale: Float, mascot: Boolean): Int = when {
         !mascot || fontScale > 1.3f || width < 205f || height < 190f -> 0

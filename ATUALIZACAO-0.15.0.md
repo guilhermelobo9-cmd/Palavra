@@ -8,3 +8,4 @@
 - Tela pesquisável **Vistas recentemente**.
 - Opção **Ouvir pronúncia · offline** na palavra do momento, no treino, no Grimório e no histórico. O widget usa **Ouvir** no tamanho compacto e **Pronúncia** quando há espaço. A voz continua local, só no idioma estudado.
 - Schema Room permanece v1; histórico e seleção múltipla ficam no DataStore.
+- Identidade visual Lupolex: logo principal clara, logo de modo escuro, marca horizontal no widget, ícone do app, mascote e marca minimalista.

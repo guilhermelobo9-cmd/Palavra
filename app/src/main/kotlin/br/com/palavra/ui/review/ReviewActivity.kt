@@ -131,7 +131,7 @@ class ReviewActivity : ComponentActivity() {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Image(painterResource(br.com.palavra.ui.world.mascotForDeck(mascotDeck)), contentDescription = null, modifier = Modifier.size(46.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("palavra.", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                                Text(br.com.palavra.ui.design.BrandAssets.NAME, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                                 Text("Cartão ${answered + 1} de $total", style = MaterialTheme.typography.labelLarge)
                             }
                         }

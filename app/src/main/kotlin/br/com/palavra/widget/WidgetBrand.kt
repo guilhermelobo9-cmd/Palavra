@@ -14,8 +14,12 @@ import androidx.glance.appwidget.*
 import br.com.palavra.R
 
 internal class WidgetBrand(context: Context, theme: String, palette: String = "PADRAO", val mascot: Boolean = true) {
-    private val dark = when (theme) { "ESCURO", "FLORESTA", "CHUVA", "MEIANOITE", "OUTONO" -> true; "CLARO", "PERGAMINHO" -> false; else ->
-        context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES }
+    private val dark = br.com.palavra.ui.design.BrandAssets.darkTheme(
+        theme,
+        context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+    )
+    val wordmark = br.com.palavra.ui.design.BrandAssets.widgetLogo(palette)
+    val wordmarkAspect = br.com.palavra.ui.design.BrandAssets.widgetLogoAspect(palette)
     private val colorset = when (palette) {
         "FLORESTA" -> WidgetColors(R.drawable.widget_surface_dark, 0xFFF5ECD9, 0xFFD2D9AC, 0xFFD0CBB9, 0xFFD2D9AC, 0xFF28301F)
         "PERGAMINHO" -> WidgetColors(R.drawable.widget_surface_parchment, 0xFF34392B, 0xFF4E5D38, 0xFF574E3C, 0xFF4E5D38, 0xFFFFFFFF)
@@ -40,10 +44,10 @@ internal class WidgetBrand(context: Context, theme: String, palette: String = "P
 @Composable internal fun BrandHeader(brand: WidgetBrand, suffix: String = "", mascotRes: Int = R.drawable.palavra_mascot) {
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (brand.mascot) {
-            Image(ImageProvider(mascotRes), null, GlanceModifier.width(36.dp).height(28.dp))
+            Image(ImageProvider(mascotRes), null, GlanceModifier.size(32.dp))
             Spacer(GlanceModifier.width(6.dp))
         }
-        Text("palavra.", modifier = GlanceModifier.defaultWeight(), style = TextStyle(color = brand.accent, fontSize = 16.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+        Text(br.com.palavra.ui.design.BrandAssets.NAME, modifier = GlanceModifier.defaultWeight(), style = TextStyle(color = brand.accent, fontSize = 16.sp, fontWeight = FontWeight.Bold), maxLines = 1)
         if (suffix.isNotEmpty()) Text(suffix, style = TextStyle(color = brand.muted, fontSize = 12.sp), maxLines = 1)
     }
 }
@@ -53,7 +57,8 @@ internal class WidgetBrand(context: Context, theme: String, palette: String = "P
     val large = brand.mascot && WidgetLayoutPolicy.largeArt(size.width.value, size.height.value) && LocalContext.current.resources.configuration.fontScale <= 1.3f
     Column(GlanceModifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
         if (large) {
-            Image(ImageProvider(R.drawable.palavra_logo), "Palavra", GlanceModifier.width(150.dp).height(if (size.height >= 300.dp) 116.dp else 86.dp))
+            val logoHeight = if (size.height >= 300.dp) 72.dp else 56.dp
+            Image(ImageProvider(brand.wordmark), br.com.palavra.ui.design.BrandAssets.NAME, GlanceModifier.width(logoHeight * brand.wordmarkAspect).height(logoHeight))
             Spacer(GlanceModifier.height(6.dp))
         } else BrandHeader(brand)
         Text(message, style = TextStyle(color = brand.fg, fontSize = if (large) 19.sp else 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = if (large) 3 else 2)

@@ -139,9 +139,9 @@ internal fun exposureCommand(context: Context, cmd: ExposureCommand, wordId: Lon
         Column(GlanceModifier.fillMaxWidth().defaultWeight().clickable(open),
             horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
             if (logoHeight > 0) {
-                Image(ImageProvider(br.com.palavra.R.drawable.palavra_logo), "Palavra — Lobinho do Saber",
-                    GlanceModifier.width((logoHeight * 4f / 3f).dp).height(logoHeight.dp))
-            } else Text("palavra.", style = TextStyle(color = brand.accent, fontSize = 12.sp), maxLines = 1)
+                Image(ImageProvider(brand.wordmark), br.com.palavra.ui.design.BrandAssets.NAME,
+                    GlanceModifier.width((logoHeight * brand.wordmarkAspect).dp).height(logoHeight.dp))
+            } else Text(br.com.palavra.ui.design.BrandAssets.NAME, style = TextStyle(color = brand.accent, fontSize = 12.sp), maxLines = 1)
             Spacer(GlanceModifier.height(4.dp))
             Text(exposure.word.termo, style = TextStyle(color = brand.fg, fontSize = if (compact) 18.sp else if (roomy) 24.sp else 20.sp,
                 fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = 2)
