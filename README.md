@@ -1,6 +1,20 @@
 # Palavra 0.14.1
 
-Aplicativo Android nativo (Kotlin, Jetpack Compose, Room). A primeira compilação usa o Gradle Wrapper incluído neste repositório.
+Aplicativo Android nativo (Kotlin, Jetpack Compose, Room) e aplicativo nativo para iPhone (SwiftUI). A primeira compilação Android usa o Gradle Wrapper incluído neste repositório.
+
+## iPhone
+
+O app iOS fica em `ios/`. Ele é offline, usa os mesmos baralhos TSV, o mesmo motor de intervalos e a mesma rotina de exposição diária.
+
+Requisitos: macOS com Xcode 16 e um simulador de iPhone com iOS 17 ou mais recente.
+
+```bash
+xcodebuild -project ios/Palavra.xcodeproj -scheme Palavra -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+Abra `ios/Palavra.xcodeproj` no Xcode para instalar no simulador ou em um iPhone. O widget **Palavra** pode ser adicionado à tela inicial e à tela bloqueada. Na tela bloqueada a tradução permanece oculta.
+
+Se novos arquivos Swift forem adicionados, regenere o projeto com `python3 ios/generate_xcodeproj.py`.
 
 ## Compilar
 

@@ -1,0 +1,624 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		350E22D66C8860D9FDC0A786 /* Catalogs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A4D00EFB4F3DC086E7AD032 /* Catalogs.swift */; };
+		0669E62CE8C5B7A32F64CEA8 /* CycleSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD09468C53C2554151CEBF96 /* CycleSchedule.swift */; };
+		781146D73CECA32CB18B66AF /* DeckParsers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA48586F9DAF2C3167A1ABE /* DeckParsers.swift */; };
+		B6A6B683C9DE613FA2C41AAB /* ExposurePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0CC6C24DDAD2F9139B75C6B /* ExposurePolicy.swift */; };
+		8CF8A89593662F1E5BB496E2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA194DFEE3F612869448E358 /* Models.swift */; };
+		38E9BA32301B646A12EBFB6A /* PracticePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC1B9D6D1D9F8318043CF7D /* PracticePolicy.swift */; };
+		BAE041831D3D479B65C5C332 /* SimplifiedSM2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42E6231EF7FE28E39C8F4348 /* SimplifiedSM2.swift */; };
+		E0BB82409F5529E96316311A /* StatisticsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDE98F4C56776CC3D163A48 /* StatisticsCalculator.swift */; };
+		0E4CEF7A22A1508E09508DB3 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC86B6D680BA26DF6AD6624 /* WidgetSnapshot.swift */; };
+		07DA82623BCF7CA1413F56F2 /* WorldLessons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DF10B95C6376C6D32E0DEAB /* WorldLessons.swift */; };
+		C8E61AFA7B7DB1E3F4D1F939 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2464AC47BA5D00657E6918B5 /* AppModel.swift */; };
+		ACA7E0404C4719ECB42F00A5 /* NotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F092F768ECC9ADFF215BEDD8 /* NotificationScheduler.swift */; };
+		F67F9829C9F5BEECCB150B7F /* SpeechPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC80786D063AEA17990656C7 /* SpeechPlayer.swift */; };
+		183B74D70083785434998B73 /* DeckSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE29E409E189B068AD060E2 /* DeckSeeder.swift */; };
+		DAEF62888B8D49EE6654ED13 /* PalavraStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1938938E2997C982D701546A /* PalavraStore.swift */; };
+		FD235E6115E2BF90B4136A93 /* PreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 979354083D979C3B298D2CEA /* PreferencesStore.swift */; };
+		0128CD5D0CBB6E5CB3EB145C /* SQLiteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7372D1018B6195D3ECB75E85 /* SQLiteStore.swift */; };
+		6C9C4ABBCC40C337E6132753 /* PalavraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13B9853E23F2005BDBD51BA5 /* PalavraApp.swift */; };
+		E1ED0324F435969D8BE2DAA0 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5A991B3399F8AE9F18A408 /* HomeView.swift */; };
+		07C6F0E266CAE0BE5CBD0A23 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1665D997579BEEE8515F9F7 /* OnboardingView.swift */; };
+		19F47661194F762A85EECA4E /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FAD1477C8CB7A6D52016352 /* ReviewView.swift */; };
+		B16D30E95E324CFAFF238771 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864AA87BA12BD308270CA142 /* RootView.swift */; };
+		8F678E5E1B0DC110C938B0CE /* StudyViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70438D07C518CEAA3D9634BD /* StudyViews.swift */; };
+		FD6E2A3DEF0A5AD731588787 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CADAB3534224E0DD1854F711 /* Theme.swift */; };
+		8DE853BED4CE411F42C58012 /* PalavraWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C48D87FCF74A2EC33B1719 /* PalavraWidget.swift */; };
+		0FFE19424440D8179CB74578 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC86B6D680BA26DF6AD6624 /* WidgetSnapshot.swift */; };
+		5140B15AC034A0E9221EE70E /* DomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2676F4E8CF32052B96266CA1 /* DomainTests.swift */; };
+		120F018F0FA3F0AB50C49C23 /* en-us-academic-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 3F23CC9AA4ED99490F9CC7B0 /* en-us-academic-v1.tsv */; };
+		30D053031B98C3970B5D8D2A /* en-us-business-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 8C897F77374FFDAC01F3F2BE /* en-us-business-v1.tsv */; };
+		1403EF14E725CDAF98C623C1 /* en-us-cinema-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = E2D14BD885AB0CEE45613635 /* en-us-cinema-v1.tsv */; };
+		119C172408B2A51B037F471C /* en-us-everyday-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 2D9FEC75F267DAACF28EC9D5 /* en-us-everyday-v1.tsv */; };
+		7243D9AFF6B476477DB2CD34 /* en-us-exams-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = D6292751000C0B9CE1C5EFA5 /* en-us-exams-v1.tsv */; };
+		5DA0D02D64D7B9D0649705FC /* en-us-gamer-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 036F0B05D9CFE92FACE9DD1A /* en-us-gamer-v1.tsv */; };
+		FBC496FBB99657FF8E93A72F /* en-us-music-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = A1258C64BD6FEEF463D31F43 /* en-us-music-v1.tsv */; };
+		4D2672A3E44921EEEA1B072C /* en-us-psychology-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 18DB3F048FD785891CD45E7C /* en-us-psychology-v1.tsv */; };
+		68E73419C31DB1BD820396E8 /* en-us-relationship-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = F229B7C3EA946726C409E07A /* en-us-relationship-v1.tsv */; };
+		0F3A9324FEF555C43B0329DE /* en-us-slang-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = A3A69C7C6EC78C098DDE1C29 /* en-us-slang-v1.tsv */; };
+		A54836A7A1D71A570AFA31C9 /* en-us-street-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = A358FDB29697DB11BB5642BB /* en-us-street-v1.tsv */; };
+		C09684F1B7C11D9EF94B4AF4 /* en-us-survival-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = EE8329C9E9A177EABBF7FBBD /* en-us-survival-v1.tsv */; };
+		D0E8976EF5E1D44C2E4DE1C7 /* en-us-travel-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 595C02B09DAADCCC3A153053 /* en-us-travel-v1.tsv */; };
+		08898FB368E8CBD31D0C5EB7 /* premium-research.tsv in Resources */ = {isa = PBXBuildFile; fileRef = CCDB2133FE1272DDEF4B3DE8 /* premium-research.tsv */; };
+		83C246B33D63AA774A7FC759 /* premium-spanish.tsv in Resources */ = {isa = PBXBuildFile; fileRef = C173D09B42ED1FE86A5B4C72 /* premium-spanish.tsv */; };
+		65A40A37072DFC7C5594BF33 /* village-acoes-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 18E8652A83B13690318367FA /* village-acoes-v1.tsv */; };
+		190F3AD123898C7C7B12C6E7 /* village-casa-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 091A500EE6C1E5E009BE3FBA /* village-casa-v1.tsv */; };
+		97592D615757176BC8F0C08E /* village-natureza-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 5A52CEF07618A09EA58BC1DD /* village-natureza-v1.tsv */; };
+		C11CF8E504D34C0B71590D6E /* world-confusables-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 0F632A3F4EA80A74B77AB402 /* world-confusables-v1.tsv */; };
+		DE57AF5AD2BF8CEDC372BF2C /* world-de-basic-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 61CC04EC7A2A5531CA752CE6 /* world-de-basic-v1.tsv */; };
+		A1864123F6A8DDCAD08D7D77 /* world-es-basic-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 6C0061FA43B4350E2E9612BC /* world-es-basic-v1.tsv */; };
+		0AD0E0973A716C0BA006A86F /* world-false-friends-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = DE3E57A2BA151B6D03BF892B /* world-false-friends-v1.tsv */; };
+		8B587F6A8DC5D119649494A7 /* world-fr-basic-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = E1CA0732C14F78DC226CDDAB /* world-fr-basic-v1.tsv */; };
+		0E062083C1FB16327C914C78 /* world-it-basic-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 53D8118EFAB120A6141F4290 /* world-it-basic-v1.tsv */; };
+		29B8C51D4FAD5BB1F67F5D64 /* world-ja-basic-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 8C69C2B3FE0BC2E172245935 /* world-ja-basic-v1.tsv */; };
+		3DB217DF9DB13DB3EC043EA4 /* world-ko-basic-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 37C1F505E55FB8FD674A055D /* world-ko-basic-v1.tsv */; };
+		1498E2A8F9EB2780C2EA50DC /* world-natural-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 12DD93018C7E6793FA40B780 /* world-natural-v1.tsv */; };
+		A9E48718178EFB6AF6971F98 /* world-phrasals-v1.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 7F43AA70398B969542194DEA /* world-phrasals-v1.tsv */; };
+		9D56B640ABA0897DA30DA3A1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FE0C8B3F4D4A1696CD2DAEAA /* Assets.xcassets */; };
+		DEEC3A0432ADA1AA7E5CFDC0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A2716531583A201B0CBAAD75 /* PrivacyInfo.xcprivacy */; };
+		2464AC47BA5D00657E6918B5 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/App/AppModel.swift; sourceTree = SOURCE_ROOT; };
+		F092F768ECC9ADFF215BEDD8 /* NotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/App/NotificationScheduler.swift; sourceTree = SOURCE_ROOT; };
+		CC80786D063AEA17990656C7 /* SpeechPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/App/SpeechPlayer.swift; sourceTree = SOURCE_ROOT; };
+		FE0C8B3F4D4A1696CD2DAEAA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Palavra/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		5DE29E409E189B068AD060E2 /* DeckSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/Data/DeckSeeder.swift; sourceTree = SOURCE_ROOT; };
+		1938938E2997C982D701546A /* PalavraStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/Data/PalavraStore.swift; sourceTree = SOURCE_ROOT; };
+		979354083D979C3B298D2CEA /* PreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/Data/PreferencesStore.swift; sourceTree = SOURCE_ROOT; };
+		7372D1018B6195D3ECB75E85 /* SQLiteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/Data/SQLiteStore.swift; sourceTree = SOURCE_ROOT; };
+		9E42C9F9E5AF232A3CB0203D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Palavra/Info.plist; sourceTree = SOURCE_ROOT; };
+		3F9D1875B320F9D26320CD40 /* Palavra.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Palavra/Palavra.entitlements; sourceTree = SOURCE_ROOT; };
+		13B9853E23F2005BDBD51BA5 /* PalavraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/PalavraApp.swift; sourceTree = SOURCE_ROOT; };
+		A2716531583A201B0CBAAD75 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Palavra/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		3F23CC9AA4ED99490F9CC7B0 /* en-us-academic-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-academic-v1.tsv; sourceTree = SOURCE_ROOT; };
+		8C897F77374FFDAC01F3F2BE /* en-us-business-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-business-v1.tsv; sourceTree = SOURCE_ROOT; };
+		E2D14BD885AB0CEE45613635 /* en-us-cinema-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-cinema-v1.tsv; sourceTree = SOURCE_ROOT; };
+		2D9FEC75F267DAACF28EC9D5 /* en-us-everyday-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-everyday-v1.tsv; sourceTree = SOURCE_ROOT; };
+		D6292751000C0B9CE1C5EFA5 /* en-us-exams-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-exams-v1.tsv; sourceTree = SOURCE_ROOT; };
+		036F0B05D9CFE92FACE9DD1A /* en-us-gamer-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-gamer-v1.tsv; sourceTree = SOURCE_ROOT; };
+		A1258C64BD6FEEF463D31F43 /* en-us-music-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-music-v1.tsv; sourceTree = SOURCE_ROOT; };
+		18DB3F048FD785891CD45E7C /* en-us-psychology-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-psychology-v1.tsv; sourceTree = SOURCE_ROOT; };
+		F229B7C3EA946726C409E07A /* en-us-relationship-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-relationship-v1.tsv; sourceTree = SOURCE_ROOT; };
+		A3A69C7C6EC78C098DDE1C29 /* en-us-slang-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-slang-v1.tsv; sourceTree = SOURCE_ROOT; };
+		A358FDB29697DB11BB5642BB /* en-us-street-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-street-v1.tsv; sourceTree = SOURCE_ROOT; };
+		EE8329C9E9A177EABBF7FBBD /* en-us-survival-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-survival-v1.tsv; sourceTree = SOURCE_ROOT; };
+		595C02B09DAADCCC3A153053 /* en-us-travel-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/en-us-travel-v1.tsv; sourceTree = SOURCE_ROOT; };
+		CCDB2133FE1272DDEF4B3DE8 /* premium-research.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/premium-research.tsv; sourceTree = SOURCE_ROOT; };
+		C173D09B42ED1FE86A5B4C72 /* premium-spanish.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/premium-spanish.tsv; sourceTree = SOURCE_ROOT; };
+		18E8652A83B13690318367FA /* village-acoes-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/village-acoes-v1.tsv; sourceTree = SOURCE_ROOT; };
+		091A500EE6C1E5E009BE3FBA /* village-casa-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/village-casa-v1.tsv; sourceTree = SOURCE_ROOT; };
+		5A52CEF07618A09EA58BC1DD /* village-natureza-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/village-natureza-v1.tsv; sourceTree = SOURCE_ROOT; };
+		0F632A3F4EA80A74B77AB402 /* world-confusables-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-confusables-v1.tsv; sourceTree = SOURCE_ROOT; };
+		61CC04EC7A2A5531CA752CE6 /* world-de-basic-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-de-basic-v1.tsv; sourceTree = SOURCE_ROOT; };
+		6C0061FA43B4350E2E9612BC /* world-es-basic-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-es-basic-v1.tsv; sourceTree = SOURCE_ROOT; };
+		DE3E57A2BA151B6D03BF892B /* world-false-friends-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-false-friends-v1.tsv; sourceTree = SOURCE_ROOT; };
+		E1CA0732C14F78DC226CDDAB /* world-fr-basic-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-fr-basic-v1.tsv; sourceTree = SOURCE_ROOT; };
+		53D8118EFAB120A6141F4290 /* world-it-basic-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-it-basic-v1.tsv; sourceTree = SOURCE_ROOT; };
+		8C69C2B3FE0BC2E172245935 /* world-ja-basic-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-ja-basic-v1.tsv; sourceTree = SOURCE_ROOT; };
+		37C1F505E55FB8FD674A055D /* world-ko-basic-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-ko-basic-v1.tsv; sourceTree = SOURCE_ROOT; };
+		12DD93018C7E6793FA40B780 /* world-natural-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-natural-v1.tsv; sourceTree = SOURCE_ROOT; };
+		7F43AA70398B969542194DEA /* world-phrasals-v1.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Palavra/Resources/decks/world-phrasals-v1.tsv; sourceTree = SOURCE_ROOT; };
+		AB5A991B3399F8AE9F18A408 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/UI/HomeView.swift; sourceTree = SOURCE_ROOT; };
+		A1665D997579BEEE8515F9F7 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/UI/OnboardingView.swift; sourceTree = SOURCE_ROOT; };
+		1FAD1477C8CB7A6D52016352 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/UI/ReviewView.swift; sourceTree = SOURCE_ROOT; };
+		864AA87BA12BD308270CA142 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/UI/RootView.swift; sourceTree = SOURCE_ROOT; };
+		70438D07C518CEAA3D9634BD /* StudyViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/UI/StudyViews.swift; sourceTree = SOURCE_ROOT; };
+		CADAB3534224E0DD1854F711 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palavra/UI/Theme.swift; sourceTree = SOURCE_ROOT; };
+		2676F4E8CF32052B96266CA1 /* DomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalavraTests/DomainTests.swift; sourceTree = SOURCE_ROOT; };
+		A0DE8DC580E4D4F9F9F79E58 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PalavraWidget/Info.plist; sourceTree = SOURCE_ROOT; };
+		7592F3D040EAF7F3E9EF15EB /* PalavraWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PalavraWidget/PalavraWidget.entitlements; sourceTree = SOURCE_ROOT; };
+		11C48D87FCF74A2EC33B1719 /* PalavraWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalavraWidget/PalavraWidget.swift; sourceTree = SOURCE_ROOT; };
+		1A4D00EFB4F3DC086E7AD032 /* Catalogs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Catalogs.swift; sourceTree = SOURCE_ROOT; };
+		FD09468C53C2554151CEBF96 /* CycleSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/CycleSchedule.swift; sourceTree = SOURCE_ROOT; };
+		7AA48586F9DAF2C3167A1ABE /* DeckParsers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/DeckParsers.swift; sourceTree = SOURCE_ROOT; };
+		D0CC6C24DDAD2F9139B75C6B /* ExposurePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/ExposurePolicy.swift; sourceTree = SOURCE_ROOT; };
+		CA194DFEE3F612869448E358 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Models.swift; sourceTree = SOURCE_ROOT; };
+		DFC1B9D6D1D9F8318043CF7D /* PracticePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PracticePolicy.swift; sourceTree = SOURCE_ROOT; };
+		42E6231EF7FE28E39C8F4348 /* SimplifiedSM2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/SimplifiedSM2.swift; sourceTree = SOURCE_ROOT; };
+		0FDE98F4C56776CC3D163A48 /* StatisticsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/StatisticsCalculator.swift; sourceTree = SOURCE_ROOT; };
+		FAC86B6D680BA26DF6AD6624 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WidgetSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		0DF10B95C6376C6D32E0DEAB /* WorldLessons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WorldLessons.swift; sourceTree = SOURCE_ROOT; };
+		B6CDB6E5D160E013280D3C68 /* Palavra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Palavra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C47665D1BA4105DF9684DC4 /* PalavraWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PalavraWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E02A90D9643568EA39115CFB /* PalavraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PalavraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A55C33DCCEE14E038C8C54BF /* AppSources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				350E22D66C8860D9FDC0A786 /* Catalogs.swift */,
+				0669E62CE8C5B7A32F64CEA8 /* CycleSchedule.swift */,
+				781146D73CECA32CB18B66AF /* DeckParsers.swift */,
+				B6A6B683C9DE613FA2C41AAB /* ExposurePolicy.swift */,
+				8CF8A89593662F1E5BB496E2 /* Models.swift */,
+				38E9BA32301B646A12EBFB6A /* PracticePolicy.swift */,
+				BAE041831D3D479B65C5C332 /* SimplifiedSM2.swift */,
+				E0BB82409F5529E96316311A /* StatisticsCalculator.swift */,
+				0E4CEF7A22A1508E09508DB3 /* WidgetSnapshot.swift */,
+				07DA82623BCF7CA1413F56F2 /* WorldLessons.swift */,
+				C8E61AFA7B7DB1E3F4D1F939 /* AppModel.swift */,
+				ACA7E0404C4719ECB42F00A5 /* NotificationScheduler.swift */,
+				F67F9829C9F5BEECCB150B7F /* SpeechPlayer.swift */,
+				183B74D70083785434998B73 /* DeckSeeder.swift */,
+				DAEF62888B8D49EE6654ED13 /* PalavraStore.swift */,
+				FD235E6115E2BF90B4136A93 /* PreferencesStore.swift */,
+				0128CD5D0CBB6E5CB3EB145C /* SQLiteStore.swift */,
+				6C9C4ABBCC40C337E6132753 /* PalavraApp.swift */,
+				E1ED0324F435969D8BE2DAA0 /* HomeView.swift */,
+				07C6F0E266CAE0BE5CBD0A23 /* OnboardingView.swift */,
+				19F47661194F762A85EECA4E /* ReviewView.swift */,
+				B16D30E95E324CFAFF238771 /* RootView.swift */,
+				8F678E5E1B0DC110C938B0CE /* StudyViews.swift */,
+				FD6E2A3DEF0A5AD731588787 /* Theme.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		34D8C27A9EE48ABB1FFF9231 /* WidgetSources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8DE853BED4CE411F42C58012 /* PalavraWidget.swift */,
+				0FFE19424440D8179CB74578 /* WidgetSnapshot.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6E3BD168B702AB1CA568E4C /* TestSources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5140B15AC034A0E9221EE70E /* DomainTests.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		332E0DF281E02DED63FD831D /* AppResources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				120F018F0FA3F0AB50C49C23 /* en-us-academic-v1.tsv */,
+				30D053031B98C3970B5D8D2A /* en-us-business-v1.tsv */,
+				1403EF14E725CDAF98C623C1 /* en-us-cinema-v1.tsv */,
+				119C172408B2A51B037F471C /* en-us-everyday-v1.tsv */,
+				7243D9AFF6B476477DB2CD34 /* en-us-exams-v1.tsv */,
+				5DA0D02D64D7B9D0649705FC /* en-us-gamer-v1.tsv */,
+				FBC496FBB99657FF8E93A72F /* en-us-music-v1.tsv */,
+				4D2672A3E44921EEEA1B072C /* en-us-psychology-v1.tsv */,
+				68E73419C31DB1BD820396E8 /* en-us-relationship-v1.tsv */,
+				0F3A9324FEF555C43B0329DE /* en-us-slang-v1.tsv */,
+				A54836A7A1D71A570AFA31C9 /* en-us-street-v1.tsv */,
+				C09684F1B7C11D9EF94B4AF4 /* en-us-survival-v1.tsv */,
+				D0E8976EF5E1D44C2E4DE1C7 /* en-us-travel-v1.tsv */,
+				08898FB368E8CBD31D0C5EB7 /* premium-research.tsv */,
+				83C246B33D63AA774A7FC759 /* premium-spanish.tsv */,
+				65A40A37072DFC7C5594BF33 /* village-acoes-v1.tsv */,
+				190F3AD123898C7C7B12C6E7 /* village-casa-v1.tsv */,
+				97592D615757176BC8F0C08E /* village-natureza-v1.tsv */,
+				C11CF8E504D34C0B71590D6E /* world-confusables-v1.tsv */,
+				DE57AF5AD2BF8CEDC372BF2C /* world-de-basic-v1.tsv */,
+				A1864123F6A8DDCAD08D7D77 /* world-es-basic-v1.tsv */,
+				0AD0E0973A716C0BA006A86F /* world-false-friends-v1.tsv */,
+				8B587F6A8DC5D119649494A7 /* world-fr-basic-v1.tsv */,
+				0E062083C1FB16327C914C78 /* world-it-basic-v1.tsv */,
+				29B8C51D4FAD5BB1F67F5D64 /* world-ja-basic-v1.tsv */,
+				3DB217DF9DB13DB3EC043EA4 /* world-ko-basic-v1.tsv */,
+				1498E2A8F9EB2780C2EA50DC /* world-natural-v1.tsv */,
+				A9E48718178EFB6AF6971F98 /* world-phrasals-v1.tsv */,
+				9D56B640ABA0897DA30DA3A1 /* Assets.xcassets */,
+				DEEC3A0432ADA1AA7E5CFDC0 /* PrivacyInfo.xcprivacy */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		65786DFBB669777E6DD87E4F /* WidgetResources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D9D55295BF04E018FA833B5 /* TestResources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		178AFF54238B3FBE9489971F /* AppFrameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC9C1ECA86ADAA16E79087BF /* WidgetFrameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9751F6BF93EE3026A6B1FB86 /* TestFrameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE1C4743B37879A354681A23 /* PalavraWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4C47665D1BA4105DF9684DC4 /* PalavraWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5457AB9FB521F7F7EF0268A3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DE1C4743B37879A354681A23 /* PalavraWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0DD22CB6C2E8E29B0AF6C12D /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */; proxyType = 1; remoteGlobalIDString = A5A0AA9F4FB5BC8D9254438A; remoteInfo = PalavraWidget; };
+		D4A9F4575995553F848634DB /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = A5A0AA9F4FB5BC8D9254438A /* PalavraWidget */; targetProxy = 0DD22CB6C2E8E29B0AF6C12D /* PBXContainerItemProxy */; };
+		2B4D2F8BFE54E9562F422278 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */; proxyType = 1; remoteGlobalIDString = 29C7B681C8D62CBAC94D51C0; remoteInfo = Palavra; };
+		9F27D8D1F7C8645BD8115973 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 29C7B681C8D62CBAC94D51C0 /* Palavra */; targetProxy = 2B4D2F8BFE54E9562F422278 /* PBXContainerItemProxy */; };
+		00C45FD35CB0F9C5F764F070 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B6CDB6E5D160E013280D3C68 /* Palavra.app */,
+				4C47665D1BA4105DF9684DC4 /* PalavraWidget.appex */,
+				E02A90D9643568EA39115CFB /* PalavraTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DF891E785808226D241F246E = {
+			isa = PBXGroup;
+			children = (
+				2464AC47BA5D00657E6918B5 /* AppModel.swift */,
+				F092F768ECC9ADFF215BEDD8 /* NotificationScheduler.swift */,
+				CC80786D063AEA17990656C7 /* SpeechPlayer.swift */,
+				FE0C8B3F4D4A1696CD2DAEAA /* Assets.xcassets */,
+				5DE29E409E189B068AD060E2 /* DeckSeeder.swift */,
+				1938938E2997C982D701546A /* PalavraStore.swift */,
+				979354083D979C3B298D2CEA /* PreferencesStore.swift */,
+				7372D1018B6195D3ECB75E85 /* SQLiteStore.swift */,
+				9E42C9F9E5AF232A3CB0203D /* Info.plist */,
+				3F9D1875B320F9D26320CD40 /* Palavra.entitlements */,
+				13B9853E23F2005BDBD51BA5 /* PalavraApp.swift */,
+				A2716531583A201B0CBAAD75 /* PrivacyInfo.xcprivacy */,
+				3F23CC9AA4ED99490F9CC7B0 /* en-us-academic-v1.tsv */,
+				8C897F77374FFDAC01F3F2BE /* en-us-business-v1.tsv */,
+				E2D14BD885AB0CEE45613635 /* en-us-cinema-v1.tsv */,
+				2D9FEC75F267DAACF28EC9D5 /* en-us-everyday-v1.tsv */,
+				D6292751000C0B9CE1C5EFA5 /* en-us-exams-v1.tsv */,
+				036F0B05D9CFE92FACE9DD1A /* en-us-gamer-v1.tsv */,
+				A1258C64BD6FEEF463D31F43 /* en-us-music-v1.tsv */,
+				18DB3F048FD785891CD45E7C /* en-us-psychology-v1.tsv */,
+				F229B7C3EA946726C409E07A /* en-us-relationship-v1.tsv */,
+				A3A69C7C6EC78C098DDE1C29 /* en-us-slang-v1.tsv */,
+				A358FDB29697DB11BB5642BB /* en-us-street-v1.tsv */,
+				EE8329C9E9A177EABBF7FBBD /* en-us-survival-v1.tsv */,
+				595C02B09DAADCCC3A153053 /* en-us-travel-v1.tsv */,
+				CCDB2133FE1272DDEF4B3DE8 /* premium-research.tsv */,
+				C173D09B42ED1FE86A5B4C72 /* premium-spanish.tsv */,
+				18E8652A83B13690318367FA /* village-acoes-v1.tsv */,
+				091A500EE6C1E5E009BE3FBA /* village-casa-v1.tsv */,
+				5A52CEF07618A09EA58BC1DD /* village-natureza-v1.tsv */,
+				0F632A3F4EA80A74B77AB402 /* world-confusables-v1.tsv */,
+				61CC04EC7A2A5531CA752CE6 /* world-de-basic-v1.tsv */,
+				6C0061FA43B4350E2E9612BC /* world-es-basic-v1.tsv */,
+				DE3E57A2BA151B6D03BF892B /* world-false-friends-v1.tsv */,
+				E1CA0732C14F78DC226CDDAB /* world-fr-basic-v1.tsv */,
+				53D8118EFAB120A6141F4290 /* world-it-basic-v1.tsv */,
+				8C69C2B3FE0BC2E172245935 /* world-ja-basic-v1.tsv */,
+				37C1F505E55FB8FD674A055D /* world-ko-basic-v1.tsv */,
+				12DD93018C7E6793FA40B780 /* world-natural-v1.tsv */,
+				7F43AA70398B969542194DEA /* world-phrasals-v1.tsv */,
+				AB5A991B3399F8AE9F18A408 /* HomeView.swift */,
+				A1665D997579BEEE8515F9F7 /* OnboardingView.swift */,
+				1FAD1477C8CB7A6D52016352 /* ReviewView.swift */,
+				864AA87BA12BD308270CA142 /* RootView.swift */,
+				70438D07C518CEAA3D9634BD /* StudyViews.swift */,
+				CADAB3534224E0DD1854F711 /* Theme.swift */,
+				2676F4E8CF32052B96266CA1 /* DomainTests.swift */,
+				A0DE8DC580E4D4F9F9F79E58 /* Info.plist */,
+				7592F3D040EAF7F3E9EF15EB /* PalavraWidget.entitlements */,
+				11C48D87FCF74A2EC33B1719 /* PalavraWidget.swift */,
+				1A4D00EFB4F3DC086E7AD032 /* Catalogs.swift */,
+				FD09468C53C2554151CEBF96 /* CycleSchedule.swift */,
+				7AA48586F9DAF2C3167A1ABE /* DeckParsers.swift */,
+				D0CC6C24DDAD2F9139B75C6B /* ExposurePolicy.swift */,
+				CA194DFEE3F612869448E358 /* Models.swift */,
+				DFC1B9D6D1D9F8318043CF7D /* PracticePolicy.swift */,
+				42E6231EF7FE28E39C8F4348 /* SimplifiedSM2.swift */,
+				0FDE98F4C56776CC3D163A48 /* StatisticsCalculator.swift */,
+				FAC86B6D680BA26DF6AD6624 /* WidgetSnapshot.swift */,
+				0DF10B95C6376C6D32E0DEAB /* WorldLessons.swift */,
+				00C45FD35CB0F9C5F764F070 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		29C7B681C8D62CBAC94D51C0 /* Palavra */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "Palavra" */;
+			buildPhases = (
+				A55C33DCCEE14E038C8C54BF /* Sources */,
+				178AFF54238B3FBE9489971F /* Frameworks */,
+				332E0DF281E02DED63FD831D /* Resources */,
+				5457AB9FB521F7F7EF0268A3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D4A9F4575995553F848634DB /* PBXTargetDependency */,
+			);
+			name = Palavra;
+			productName = Palavra;
+			productReference = B6CDB6E5D160E013280D3C68 /* Palavra.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A5A0AA9F4FB5BC8D9254438A /* PalavraWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3830FEBA1CBED008B7D01379 /* Build configuration list for PBXNativeTarget "PalavraWidget" */;
+			buildPhases = (
+				34D8C27A9EE48ABB1FFF9231 /* Sources */,
+				EC9C1ECA86ADAA16E79087BF /* Frameworks */,
+				65786DFBB669777E6DD87E4F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PalavraWidget;
+			productName = PalavraWidget;
+			productReference = 4C47665D1BA4105DF9684DC4 /* PalavraWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7EC8F98B7A265120217712DE /* PalavraTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D2BE3DDC22BFECC3C59645DA /* Build configuration list for PBXNativeTarget "PalavraTests" */;
+			buildPhases = (
+				E6E3BD168B702AB1CA568E4C /* Sources */,
+				9751F6BF93EE3026A6B1FB86 /* Frameworks */,
+				6D9D55295BF04E018FA833B5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9F27D8D1F7C8645BD8115973 /* PBXTargetDependency */,
+			);
+			name = PalavraTests;
+			productName = PalavraTests;
+			productReference = E02A90D9643568EA39115CFB /* PalavraTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					29C7B681C8D62CBAC94D51C0 = { CreatedOnToolsVersion = 16.0; };
+					A5A0AA9F4FB5BC8D9254438A = { CreatedOnToolsVersion = 16.0; };
+					7EC8F98B7A265120217712DE = { CreatedOnToolsVersion = 16.0; TestTargetID = 29C7B681C8D62CBAC94D51C0; };
+				};
+			};
+			buildConfigurationList = 3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "Palavra" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "pt-BR";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"pt-BR",
+				en,
+				Base,
+			);
+			mainGroup = DF891E785808226D241F246E;
+			productRefGroup = 00C45FD35CB0F9C5F764F070 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				29C7B681C8D62CBAC94D51C0 /* Palavra */,
+				A5A0AA9F4FB5BC8D9254438A /* PalavraWidget */,
+				7EC8F98B7A265120217712DE /* PalavraTests */,
+			);
+		};
+		E3EBCBBFB33611052F1F254E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+    
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+    
+			};
+			name = Debug;
+		};
+		45A51FDE45C8C9313F9CC216 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+    
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+    
+			};
+			name = Release;
+		};
+		754064D2901B6752E802BA06 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Palavra/Palavra.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Palavra/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.14.1;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.palavra.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+    
+			};
+			name = Debug;
+		};
+		831F0B0E7AD0243B76867D45 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Palavra/Palavra.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Palavra/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.14.1;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.palavra.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+    
+			};
+			name = Release;
+		};
+		B41A98AF27198927E7D6E695 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PalavraWidget/PalavraWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PalavraWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.14.1;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.palavra.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+    
+			};
+			name = Debug;
+		};
+		F98F082DAF35016006E80716 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PalavraWidget/PalavraWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PalavraWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.14.1;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.palavra.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+    
+			};
+			name = Release;
+		};
+		AAC481A5D9FF5736BACF4060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.14.1;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.palavra.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Palavra.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Palavra";
+    
+			};
+			name = Debug;
+		};
+		1C8D1750B636EF2A6AE91BF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.14.1;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.palavra.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Palavra.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Palavra";
+    
+			};
+			name = Release;
+		};
+		3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "Palavra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E3EBCBBFB33611052F1F254E /* Debug */,
+				45A51FDE45C8C9313F9CC216 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "Palavra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				754064D2901B6752E802BA06 /* Debug */,
+				831F0B0E7AD0243B76867D45 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3830FEBA1CBED008B7D01379 /* Build configuration list for PBXNativeTarget "PalavraWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B41A98AF27198927E7D6E695 /* Debug */,
+				F98F082DAF35016006E80716 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D2BE3DDC22BFECC3C59645DA /* Build configuration list for PBXNativeTarget "PalavraTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAC481A5D9FF5736BACF4060 /* Debug */,
+				1C8D1750B636EF2A6AE91BF6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}
