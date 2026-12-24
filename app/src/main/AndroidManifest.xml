@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
+    <application android:label="Palavra" android:icon="@drawable/palavra_launcher" android:roundIcon="@drawable/palavra_launcher" android:allowBackup="false" android:supportsRtl="true" android:theme="@style/Theme.Palavra">
+        <activity android:name=".ui.review.ReviewActivity" android:exported="false" android:theme="@style/Theme.Palavra.Review" android:showWhenLocked="false" android:turnScreenOn="false" android:excludeFromRecents="true" android:taskAffinity="br.com.palavra.review" />
+        <receiver android:name=".widget.PalavraWidgetReceiver" android:exported="false" android:label="Palavra — revisão">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/palavra_widget_info" />
+        </receiver>
+        <receiver android:name=".widget.ProtectedWidgetReceiver" android:exported="false" android:label="Palavra — revisão protegida">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/palavra_protected_widget_info" />
+        </receiver>
+        <receiver android:name=".widget.WidgetActionReceiver" android:exported="false" />
+        <receiver android:name=".notification.PostponeReceiver" android:exported="false" />
+        <activity android:name=".ui.world.ShareWordActivity" android:exported="true" android:label="Guardar no Palavra" android:windowSoftInputMode="adjustResize">
+            <intent-filter><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
+        </activity>
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
